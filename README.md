@@ -1,60 +1,79 @@
-# LabGate
+![LabGate · 从注册入口 labjoin 到个人账号 nova26](docs/images/labgate.svg)
 
-**通过 SSH 自助注册 Windows 本地账号**　·　[English](README.en.md)　·　[使用指南](docs/USAGE.md)　·　[部署与回退](docs/WINDOWS.md)　·　[安全说明](SECURITY.md)
+**开发预览版** · [English](README.en.md) · [使用指南](docs/USAGE.md) · [部署与回退](docs/WINDOWS.md) · [安全](SECURITY.md)
 
-Self-service Windows account registration over SSH for research labs, classrooms and shared GPU workstations.
+# 通过 SSH 自助注册 Windows 本地账号
 
-新成员用一条 SSH 命令就能在共享 GPU 工作站上注册账号。密码由本人设置，管理员无需分发初始密码。
+**LabGate** 让实验室成员在共享 GPU 工作站上自助开通个人账号。管理员配置好 Windows OpenSSH 后，无需逐个创建用户、分发初始密码，也不用搭建额外的 Web 服务。
 
-LabGate 复用 Windows OpenSSH 的现有端口。共享入口 `labjoin` 只显示注册表单。注册完成后，连接自动关闭，成员改用自己的普通账号登录。整个流程无需网页前端或专用客户端。
+**第一次连接 `labjoin` 注册，以后用自己的账号登录。** 公共入口只显示注册表单。成员自选用户名并设置密码。注册成功后，终端显示个人登录命令，连接随即关闭。两次连接使用同一个 SSH 端口。
 
-<a href="docs/images/signup.png"><img src="docs/images/signup.png" width="680" alt="LabGate 中文终端演示。用户选择 nova26 作为用户名，输入两次密码后获得个人 SSH 登录命令。"></a>
+*Self-service Windows account provisioning over SSH for research labs and shared GPU workstations.*
 
-*本地演示使用虚构信息。[查看窄屏重试示例](docs/images/retry.png)*
+<p align="center">
+  <a href="docs/images/signup.png"><img src="docs/images/signup.png" width="640" alt="LabGate 本地演示。李小明选择用户名 nova26，两次输入隐藏的密码，终端显示个人 SSH 登录命令。"></a>
+</p>
+<p align="center">
+  本地演示 · 虚构数据 · <a href="docs/images/retry.png">窄屏下的密码重试</a>
+</p>
 
-## 第一次使用
+## 在本机试用
 
-如果管理员已经开放注册，直接在 Windows、macOS 或 Linux 的交互终端操作。把下方示例地址 `192.0.2.10` 换成管理员提供的地址。首次连接时，先向管理员核对 SSH 主机指纹。
+在装有 Git 和 **Go 1.26 或更高版本**的 Windows x64 电脑上打开 PowerShell。试用无需管理员权限。
 
-**1. 进入注册表单**
+```powershell
+git clone https://github.com/Xplore-LAB/LabGate.git
+cd LabGate
+go run -tags preview .
+```
+
+也可以[下载源码 ZIP](https://github.com/Xplore-LAB/LabGate/archive/refs/heads/main.zip)，解压后在含 `go.mod` 的目录执行最后一行。首次运行可能需要下载 Go 依赖。`preview` 构建不包含 Windows 账号管理代码或注册服务，不连接工作站。
+
+**试试输错一次确认密码。** 用虚构信息填表。表单会保留姓名和用户名，只让你重填密码。看到「模拟完成，未创建任何账号」后，按回车退出。
+
+## 在实验室工作站注册
+
+管理员已启用 LabGate 时，直接在 Windows、macOS 或 Linux 的交互终端操作。将 `192.0.2.10` 换成实际地址，首次连接时向管理员核对 SSH 主机指纹。
+
+### 1. 用组内口令进入注册表单
 
 ```sh
 ssh labjoin@192.0.2.10
 ```
 
-先输入管理员单独提供的**组内口令**。进入表单后，填写姓名和自选的用户名，再输入两次**个人密码**。密码至少 6 个字符，输入时不显示字符。注册需要交互终端，请勿添加 `-T`。
+请保留交互终端，命令中不要加 `-T`。在 SSH 密码提示处输入管理员提供的**组内口令**。进入表单后填写姓名和自选用户名，例如 `nova26`。用户名以字母开头，由 2 至 20 位小写英文字母或数字组成。
 
-**2. 用个人账号登录**
+**个人密码**至少 6 个字符，需输入两次，输入时不显示字符。Windows 可能有更严格的密码要求。
 
-看到「注册成功」后，在自己的终端执行屏幕给出的命令。以下以用户名 `nova26` 为例。
+### 2. 用个人密码登录
+
+看到「注册成功」后，回到本机终端，执行表单最后显示的命令。如果你选择了 `nova26`，以后只需运行这条命令。
 
 ```sh
 ssh nova26@192.0.2.10
 ```
 
-输入刚设置的个人密码即可。以后直接使用这条命令。遇到重名、断线或密码认证问题，可查阅[使用指南](docs/USAGE.md)。
+这次输入自己刚设置的**个人密码**。如果用户名已被占用、连接中断或出现 `Permission denied (publickey)`，请查阅[使用指南与常见问题](docs/USAGE.md)。
 
-## 本地体验
-
-在装有 **Go 1.26 或更高版本**的 Windows x64 电脑上，下载源码，在含 `go.mod` 的目录打开 PowerShell。
-
-```powershell
-go run -tags preview .
-```
-
-首次运行需要下载 Go 依赖。演示版编译时排除了开户服务和 Windows 账号管理代码，无需管理员权限，也不会连接工作站。请使用虚构信息，可以故意输错第二次密码，体验重试流程。
-
-## 管理员部署
+## 管理员部署前必读
 
 > **开发预览版 · `0.1.0-dev`**
 >
-> 针对已有工作站适配的版本已完成真实注册和个人登录测试。仓库提供的通用安装流程仍需在全新 Windows 环境中验证。请先在隔离测试机上演练部署和回退，保留本地管理员控制台。[查看测试范围](docs/REVIEW.md)
+> 适配已有工作站的版本已验证真实注册和个人 SSH 登录。仓库中的通用部署与回退流程尚未在全新 Windows 主机上完成端到端验收。请先在隔离的虚拟机中演练，保留快照和本地管理员控制台。[查看测试范围](docs/REVIEW.md)
 
-目标环境为使用本地账号的独立 Windows x64 工作站，系统盘为 C 盘，已运行 Windows OpenSSH Server。预装使用 64 位 Windows PowerShell 5.1。请准备一个私有 IPv4 地址和可信客户端网段。
+### 适用环境
 
-### 编译并预览 SSH 规则
+| 项目 | 要求 |
+| --- | --- |
+| 工作站 | 未加入域的 Windows x64，系统盘为 C 盘，使用本地账号 |
+| 运行环境 | Windows OpenSSH Server 已启动，使用 64 位 Windows PowerShell 5.1 执行预装脚本 |
+| 网络 | 工作站的私有 IPv4 地址和一个可信的客户端内网网段（`/16` 至 `/32`） |
 
-在仓库根目录运行以下命令。最后一行仅输出配置片段，不创建账号、不安装服务，也不重启 SSH。
+LabGate 负责创建普通本地用户。文件权限由 Windows 管理，GPU 分配、作业排队和资源隔离需另行配置。
+
+### 编译并预览 OpenSSH 规则
+
+在源码根目录运行以下命令。地址和网段仅供示例。最后一行只打印配置片段，不创建账号、不安装服务，也不重启 SSH。
 
 ```powershell
 go mod download
@@ -63,26 +82,23 @@ go build -trimpath -buildvcs=false -o bin/labgate.exe .
 .\deploy\Initialize-LabGate.ps1 -Server 192.168.33.8 -Network 192.168.33.0/24
 ```
 
-上面的地址和网段仅用于演示。若脚本被本机执行策略拦截，请先查看[预览说明](docs/USAGE.md)。正式预装前，请阅读[Windows 部署与回退指南](docs/WINDOWS.md)。预装后注册账号仍处于禁用状态。管理员需合并并检查 SSH 规则，确认原有管理员仍能登录，再在隔离环境中启用和验收。
+接下来按[部署与回退指南](docs/WINDOWS.md)预装。预装后 `labjoin` 处于禁用状态。手动合并 SSH 规则，确认管理员仍可登录，再在隔离环境中启用注册并逐项验收。
 
-### 账号如何创建
+### 为什么入口账号无需管理员权限？
 
-| 环节 | 工作方式 |
-| --- | --- |
-| SSH 入口 | OpenSSH 对 `labjoin` 强制运行 `labgate.exe signup`。模板禁止该账号执行自选命令、使用 SFTP 或转发端口。 |
-| 本机通信 | 表单通过受访问控制的 Windows 命名管道提交请求，使用 TLS 1.3 验证服务实例。无需另开网络端口。 |
-| 创建账号 | `LabGateEnroll` 以 `LocalSystem` 身份调用 Windows 账号 API。新账号先禁用，加入普通用户组和 `labmembers` 后才启用。 |
+1. **OpenSSH 限定入口。** [入口规则](deploy/gate.rules)通过 `ForceCommand` 让普通账号 `labjoin` 只运行 `labgate.exe signup`，限制自选命令、SFTP 和端口转发。
+2. **表单提交注册请求。** 表单通过本机命名管道与服务通信。管道权限限制谁能提交请求，TLS 1.3 用于验证服务身份。请求中只有姓名、用户名和密码。
+3. **本机服务创建用户。** `LabGateEnroll` 以 `LocalSystem` 运行，调用 Windows 账号 API。新账号初始为禁用状态，加入本地普通用户组和 `labmembers` 后才启用。
 
-### 开放注册前
+### 开放注册前的检查清单
 
-- **限制访问范围。** 组内口令可以重复使用。姓名由本人填写，系统无法验证身份或限制每人只注册一次。只向可信网络开放，成员离组时更换入口口令。
-- **检查其他服务。** SSH 规则只作用于 SSH 会话。请另外核查共享目录、SMB 和其他接受 Windows 本地账号的服务。个人文件的访问范围取决于本机权限配置。
-- **核对本机策略。** LabGate 要求个人密码至少 6 个字符。Windows 可能有更严格的密码策略，部署工具不会修改这些设置。
-- **了解注册限额。** 每次注册限时 4 分钟。每个服务实例每 60 分钟最多成功注册 6 个账号，按滚动时间窗口计数。重启服务会清空计数。
+- **口令与身份。** 组内口令可重复使用，预装时至少 20 个字符。姓名由成员自填，一人可以注册多个账号。仅向可信网段开放，成员离组时轮换口令。
+- **其他登录途径。** SSH 限制只在 SSH 会话内生效。单独核查 SMB、共享目录及其他接受 Windows 本地账号的服务。详见[安全边界与隐私说明](SECURITY.md)。
+- **集中注册。** 每次注册限时 4 分钟。每个服务实例在任意连续的 60 分钟内最多成功创建 6 个账号，重启服务会清空计数。多人入组时请分批安排。
 
 ## 开发与测试
 
-测试使用模拟开户回调和临时本机命名管道，不创建 Windows 用户。完整测试需要当前用户有权创建和连接临时管道。
+在 Windows x64 上执行。测试使用模拟开户回调，不创建 Windows 用户。完整测试需要当前用户能创建和连接临时本机命名管道。
 
 ```powershell
 go test -tags preview ./...
@@ -91,12 +107,10 @@ go vet ./...
 .\deploy\Test-Preview.ps1
 ```
 
-如需单独构建演示程序，在项目根目录运行以下命令。
+需要单独分发演示程序时，使用同一个 `preview` 构建标记。
 
 ```powershell
 go build -trimpath -buildvcs=false -tags preview -o bin/LabGate-Demo.exe .
 ```
-
-## 许可证
 
 项目采用 [MIT 许可证](LICENSE)。依赖组件及其版权声明见[第三方许可](THIRD_PARTY.md)。

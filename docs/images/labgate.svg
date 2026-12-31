@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1104" height="184" viewBox="0 0 1104 184" role="img" aria-labelledby="title description">
+  <title id="title">LabGate</title>
+  <desc id="description">Register through labjoin, then sign in to your own account, such as nova26.</desc>
+  <defs>
+    <linearGradient id="surface" x1="0" x2="1" y1="0" y2=".3">
+      <stop stop-color="#0e1d32"/>
+      <stop offset=".58" stop-color="#0b172a"/>
+      <stop offset="1" stop-color="#0d2535"/>
+    </linearGradient>
+    <linearGradient id="frame" x2="0" y2="1">
+      <stop stop-color="#85f3df"/>
+      <stop offset="1" stop-color="#32cabc"/>
+    </linearGradient>
+    <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="767" y1="92" x2="835" y2="92">
+      <stop stop-color="#70bfff"/>
+      <stop offset="1" stop-color="#63ead4"/>
+    </linearGradient>
+    <pattern id="grid" x="1" y="1" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.3" fill="#82bde5" opacity=".19"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset=".36" stop-color="white"/>
+    </linearGradient>
+    <mask id="falloff"><path fill="url(#fade)" d="M360 0h744v184H360z"/></mask>
+    <clipPath id="panel"><rect width="1104" height="184" rx="20"/></clipPath>
+  </defs>
+  <g clip-path="url(#panel)">
+    <rect width="1104" height="184" fill="url(#surface)"/>
+    <rect width="1104" height="184" fill="url(#grid)" mask="url(#falloff)"/>
+    <path d="M452 12h96q14 0 24 10l24 24q10 10 24 10h68M1104 12H970q-14 0-24 10l-24 24q-10 10-24 10h-24M472 172h176q14 0 24-10l24-24q10-10 24-10h44M1104 172h-64q-14 0-24-10l-24-24q-10-10-24-10h-36" fill="none" stroke="#52b5e1" stroke-width="2" opacity=".18"/>
+  </g>
+  <g transform="translate(48 36)">
+    <path fill="#4b9fe4" d="M8 19 69 0l30 14v81l-32 17V34L8 51z"/>
+    <path fill="url(#frame)" d="M8 19 69 0v112l-16-5V21l-29 9v69L8 94z"/>
+    <path fill="#0d1c30" d="M24 30 53 21v86l-29-8z"/>
+    <path d="m38 48 15 13-15 13m29 0h14" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="172" y="121" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="86" font-weight="700" letter-spacing="-2.6" fill="#f4f9ff">Lab<tspan fill="#65ebd6">Gate</tspan></text>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="544" y="56" width="210" height="72" rx="14" fill="#112844" stroke="#457eb1" stroke-width="2"/>
+    <path d="m567 81 11 11-11 11m16 0h12" stroke="#83c7ff" stroke-width="4"/>
+    <path d="M767 92h68" stroke="url(#wire)" stroke-width="3"/>
+    <path d="m825 82 10 10-10 10" stroke="#63ead4" stroke-width="3"/>
+    <circle cx="767" cy="92" r="4.5" fill="#79c2ff"/>
+    <rect x="850" y="56" width="210" height="72" rx="14" fill="#0c303a" stroke="#2d998d" stroke-width="2"/>
+    <g stroke="#65ebd6" stroke-width="3.5">
+      <circle cx="887" cy="85" r="7"/>
+      <path d="M873 106c0-15 28-15 28 0"/>
+    </g>
+  </g>
+  <g font-family="Consolas, 'Liberation Mono', monospace" font-size="34" font-weight="600">
+    <text x="606" y="103" textLength="131" lengthAdjust="spacingAndGlyphs" fill="#cee9ff">labjoin</text>
+    <text x="920" y="103" textLength="114" lengthAdjust="spacingAndGlyphs" fill="#b5fff0">nova26</text>
+  </g>
+</svg>

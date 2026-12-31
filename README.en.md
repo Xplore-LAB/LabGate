@@ -1,63 +1,84 @@
-# LabGate
+![LabGate · Register as labjoin, then sign in as nova26](docs/images/labgate.svg)
 
-**Self-service Windows account registration over SSH** · [简体中文](README.md) · [Deployment guide (中文)](docs/WINDOWS.md) · [Security (中文)](SECURITY.md)
+**Preview** · [简体中文](README.md) · [Guide](docs/USAGE.md) · [Deploy](docs/WINDOWS.md) · [Security](SECURITY.md)
 
-New lab members can create a standard local account on a shared Windows workstation using an SSH client. Each person chooses a username and password. Administrators set up the host once and never need to hand out temporary personal passwords.
+# Windows account registration over SSH
 
-The `labjoin` account opens a registration form on the existing Windows OpenSSH port. After enrollment, the session closes and the user reconnects with their own account. No web frontend, additional listening port or custom SSH client is required.
+**LabGate** lets researchers and students create their own local accounts on a shared Windows GPU workstation. Administrators configure Windows OpenSSH once. Each member picks a username and sets a personal password in the terminal, so there are no temporary passwords to distribute.
 
-<a href="docs/images/signup.png"><img src="docs/images/signup.png" width="680" alt="LabGate terminal demo showing a name, a username, two hidden password fields and the SSH command for the new account."></a>
+**Register through `labjoin` once. Use your own account from then on.** The shared account can only open the registration form over SSH. On success, the form prints the new SSH login command and the session closes. LabGate uses the existing SSH port. Members need only an interactive SSH client.
 
-*The terminal interface is currently in Simplified Chinese. This local demo uses fictional data. [View the narrow terminal and password retry example](docs/images/retry.png).*
+<p align="center">
+  <a href="docs/images/signup.png"><img src="docs/images/signup.png" width="640" alt="The LabGate demo accepts a name and username, hides both password entries and prints ssh nova26@192.0.2.10."></a>
+</p>
+<p align="center">
+  Local demo · <a href="docs/images/retry.png">Password retry in a narrow terminal</a>
+</p>
+
+The form and linked guides are in Simplified Chinese. See the English prompt translations below.
+
+## Try the form locally
+
+Open PowerShell as a regular user on Windows x64 with Git and **Go 1.26 or later** installed.
+
+```powershell
+git clone https://github.com/Xplore-LAB/LabGate.git
+cd LabGate
+go run -tags preview .
+```
+
+Alternatively, [download the source ZIP](https://github.com/Xplore-LAB/LabGate/archive/refs/heads/main.zip), extract it and run the last command in the folder containing `go.mod`. The first run may download Go dependencies. The `preview` build excludes the Windows account APIs and enrollment service. It never connects to a workstation.
+
+**Try a mismatched password.** Use fictional details and deliberately mistype the confirmation. The form keeps your name and username and asks for both passwords again. When you see `模拟完成，未创建任何账号` (demo complete, no account created), press Enter to exit.
 
 ## Register on a configured workstation
 
-Use an interactive SSH client on Windows, macOS or Linux. Replace `192.0.2.10` with the address supplied by the administrator. Verify the host key fingerprint with the administrator before accepting a new host key.
+Use an interactive terminal on Windows, macOS or Linux. Replace `192.0.2.10` with the address provided by your administrator. Verify the SSH host key fingerprint with them before accepting a new key.
 
-**1. Connect to the registration account**
+### 1. Enter the shared enrollment password
 
 ```sh
 ssh labjoin@192.0.2.10
 ```
 
-Enter the **shared enrollment password** provided by the administrator. Keep the interactive terminal enabled by omitting `-T`.
+Keep the terminal enabled by omitting `-T`. At the SSH password prompt, enter the **shared password** provided by the administrator. Complete the form using your own details.
 
 | Prompt | What to enter |
 | --- | --- |
-| 真实姓名 | Your name, using 2–40 characters. |
-| 用户名 | Choose a username such as `nova26`. Use 2–20 lowercase ASCII letters or digits, starting with a letter. |
-| 个人密码 | Choose a password of at least 6 characters. Input is hidden. |
-| 确认密码 | Enter the same personal password again. |
+| 真实姓名 | Your name, 2–40 characters. |
+| 用户名 | A username such as `nova26`. Use 2–20 lowercase ASCII letters or digits, starting with a letter. |
+| 个人密码 | A personal password of at least 6 characters. Windows policy may require more. Input is hidden. |
+| 确认密码 | Repeat your personal password. |
 
-**2. Sign in with your personal account**
+### 2. Sign in with your personal password
 
-After `注册成功` appears, the registration session closes. Run the command shown in your own terminal and enter the **personal password** you just chose. For example, if your username is `nova26`, use the following command for future sessions.
+After `注册成功` (registration successful), the session closes. Run the command shown by the form in your own terminal. For example, if you chose `nova26`, use this command for all future sessions.
 
 ```sh
 ssh nova26@192.0.2.10
 ```
 
-## Try the local demo
-
-On Windows x64 with **Go 1.26 or later**, open PowerShell in the directory containing `go.mod`.
-
-```powershell
-go run -tags preview .
-```
-
-The first build may download Go dependencies. The preview build excludes the service and the Windows account management code. It requires no administrator privileges and never contacts the workstation. Use fictional data and try deliberately mismatching the second password to see how retries work.
+Enter the **personal password** you just chose. If the connection dropped after submission, try signing in once before registering again. If the registration step failed with `Permission denied (publickey)`, ask the administrator to check password authentication for `labjoin`.
 
 ## Evaluate a deployment
 
 > **Developer preview · `0.1.0-dev`**
 >
-> A customized build has been tested for enrollment and personal SSH login on an existing workstation. The generic staging and rollback procedure still needs end-to-end testing on a clean Windows host. Start with an isolated VM snapshot and keep a local administrator console available. [Test coverage (中文)](docs/REVIEW.md)
+> A customized build has completed a real registration and personal SSH login on an existing workstation. The generic staging and rollback procedure still needs end-to-end validation on a clean Windows host. Start with an isolated VM snapshot and keep a local administrator console open. [Test coverage (中文)](docs/REVIEW.md)
 
-The deployment template targets a standalone Windows x64 workstation with local accounts, a C: system drive, a running Windows OpenSSH Server and 64-bit Windows PowerShell 5.1. You will need the host's private IPv4 address and a trusted client subnet.
+### Host requirements
 
-### Build and preview the OpenSSH configuration
+| Component | Requirement |
+| --- | --- |
+| Workstation | Standalone Windows x64 with local accounts, a C: system drive and no domain membership |
+| Software | A running Windows OpenSSH Server and 64-bit Windows PowerShell 5.1 for staging |
+| Network | A private IPv4 destination and one trusted private client subnet, `/16` through `/32` |
 
-Run these commands from the repository root. The last command prints the proposed configuration using example network settings. It does not create accounts, install a service or restart SSH.
+LabGate provisions standard local accounts. Windows controls file access. GPU allocation, job scheduling and resource isolation require separate tools or policies.
+
+### Build and preview the OpenSSH rules
+
+Run these commands from the repository root. The example addresses are for the preview. The last command prints a configuration fragment without creating users, installing services or restarting SSH.
 
 ```powershell
 go mod download
@@ -66,26 +87,23 @@ go build -trimpath -buildvcs=false -o bin/labgate.exe .
 .\deploy\Initialize-LabGate.ps1 -Server 192.168.33.8 -Network 192.168.33.0/24
 ```
 
-Read the [Windows deployment and rollback guide (中文)](docs/WINDOWS.md) before staging. Staging leaves the registration account disabled. Review and merge the rules into your existing SSH configuration, verify administrator access and test the restrictions in isolation before opening enrollment.
+Read the [deployment and rollback guide (中文)](docs/WINDOWS.md) before staging. Staging leaves `labjoin` disabled. Merge the rules manually, confirm that administrators can still log in, then enable and test registration in isolation.
 
-### How account provisioning works
+### How does a standard account register new users?
 
-| Component | Responsibility |
-| --- | --- |
-| OpenSSH | `ForceCommand` runs `labgate.exe signup` for `labjoin`. The supplied rules block arbitrary commands, SFTP and forwarding for that account. |
-| Local transport | The form sends requests over a Windows named pipe with access controls. It verifies the service instance using TLS 1.3. |
-| Windows service | `LabGateEnroll` runs as `LocalSystem` and calls Windows account APIs. It creates a disabled account and enables it after adding it to the local Users group and `labmembers`. |
+1. **OpenSSH restricts the entry point.** The [supplied rules](deploy/gate.rules) use `ForceCommand` to run only `labgate.exe signup` for `labjoin`. They block arbitrary commands, SFTP and forwarding.
+2. **The form sends a fixed request.** It verifies the service instance using TLS 1.3 over a local Windows named pipe with access controls. The request contains only a name, a username and a password.
+3. **A local service creates the account.** `LabGateEnroll` runs as `LocalSystem` and calls the Windows account APIs. It creates a disabled account, adds it to the local Users group and `labmembers`, then enables it.
 
-### Before opening enrollment
+### Before opening registration
 
-- **Restrict access.** The shared password is reusable. A self-reported name does not verify identity or prevent multiple registrations. Limit access to trusted networks and rotate the shared password when members leave.
-- **Review other services.** OpenSSH rules apply only to SSH sessions. Review SMB, shared folders and other services that accept local Windows credentials. File access depends on the host's permissions.
-- **Check the host policy.** LabGate requires at least 6 characters for personal passwords. Windows may enforce stricter requirements. The deployment tool leaves those settings unchanged.
-- **Plan for limits.** Each session lasts up to four minutes. Each service instance allows six successful registrations per rolling hour. Restarting the service resets the counter.
+- **Credentials and identity.** Staging requires a reusable enrollment password of at least 20 characters. Members supply their own names and can register more than once. Restrict access to trusted networks and rotate the password when members leave.
+- **Other access paths.** SSH restrictions apply only to SSH sessions. Review SMB, shared folders and other services that accept Windows credentials. See [security and privacy (中文)](SECURITY.md).
+- **Group onboarding.** Each session lasts up to four minutes. Each service instance allows six successful registrations per rolling hour. Restarting the service resets the counter. Plan larger intakes in batches.
 
 ## Development and testing
 
-Tests use a simulated account creation callback. The full test suite requires permission to create and connect to temporary local named pipes. It does not create Windows users.
+Run on Windows x64. Tests simulate account creation. The full suite requires permission to create and connect to temporary local named pipes.
 
 ```powershell
 go test -tags preview ./...
@@ -94,12 +112,10 @@ go vet ./...
 .\deploy\Test-Preview.ps1
 ```
 
-To build the standalone demo, run the following command from the repository root.
+To build a standalone demo with the same `preview` tag, run the following command.
 
 ```powershell
 go build -trimpath -buildvcs=false -tags preview -o bin/LabGate-Demo.exe .
 ```
 
-## License
-
-[MIT](LICENSE). See [third-party notices](THIRD_PARTY.md) for dependency licenses.
+Released under the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY.md) for dependency licenses.
