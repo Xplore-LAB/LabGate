@@ -1,0 +1,16 @@
+    ForceCommand C:\ProgramData\LabGate\labgate.exe signup
+    AuthenticationMethods password
+    PasswordAuthentication yes
+    PubkeyAuthentication no
+    PermitEmptyPasswords no
+    PermitTTY yes
+    PermitUserRC no
+    DisableForwarding yes
+    AllowAgentForwarding no
+    AllowTcpForwarding no
+    AllowStreamLocalForwarding no
+    PermitOpen none
+    PermitListen none
+    PermitTunnel no
+    X11Forwarding no
+    MaxSessions 1

@@ -1,0 +1,23 @@
+# Merge after global directives and BEFORE any competing Match.
+# Extend an existing global AllowGroups / AllowUsers policy yourself.
+Match LocalAddress *,!@SERVER@
+    DenyGroups labregistrars labmembers
+Match Address *,!@NETWORK@
+    DenyGroups labregistrars labmembers
+
+Match User labjoin
+@GATE@
+Match Group labregistrars
+@GATE@
+Match Group labmembers
+    AuthenticationMethods password
+    PasswordAuthentication yes
+    PermitEmptyPasswords no
+    AllowTcpForwarding no
+    PermitOpen none
+    AllowAgentForwarding no
+    X11Forwarding no
+    PermitTunnel no
+    AllowStreamLocalForwarding no
+    GatewayPorts no
+# End LabGate. Follow only with other Match blocks.
