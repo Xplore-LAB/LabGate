@@ -4,9 +4,9 @@
 
 # 通过 SSH 自助注册 Windows 本地账号
 
-**LabGate** 让实验室成员在共享 GPU 工作站上自助开通个人账号。管理员配置好 Windows OpenSSH 后，无需逐个创建用户、分发初始密码，也不用搭建额外的 Web 服务。
+**实验室共用一台 GPU 工作站，每个人用自己的账号。** LabGate 让课题组新成员直接在 SSH 终端里设置用户名和密码。管理员配置好 Windows OpenSSH 后，无需逐个创建用户、分发初始密码，也不用搭建额外的 Web 服务。
 
-**第一次连接 `labjoin` 注册，以后用自己的账号登录。** 公共入口只显示注册表单。成员自选用户名并设置密码。注册成功后，终端显示个人登录命令，连接随即关闭。两次连接使用同一个 SSH 端口。
+首次连接 `labjoin` 时，终端只显示注册表单。注册成功后，终端给出个人登录命令并自动断开。以后用自己的账号连接同一个 SSH 端口。
 
 *Self-service Windows account provisioning over SSH for research labs and shared GPU workstations.*
 
@@ -69,7 +69,9 @@ ssh nova26@192.0.2.10
 | 运行环境 | Windows OpenSSH Server 已启动，使用 64 位 Windows PowerShell 5.1 执行预装脚本 |
 | 网络 | 工作站的私有 IPv4 地址和一个可信的客户端内网网段（`/16` 至 `/32`） |
 
-LabGate 负责创建普通本地用户。文件权限由 Windows 管理，GPU 分配、作业排队和资源隔离需另行配置。
+### 实验室算力共享时，LabGate 负责什么？
+
+如果课题组把 Windows 工作站用作共享 GPU 服务器，LabGate 可以为每位成员创建普通本地账号。成员用自己的身份登录、运行程序，Windows 根据账号权限控制文件访问。GPU 分配、作业排队和资源隔离需另行配置。
 
 ### 编译并预览 OpenSSH 规则
 

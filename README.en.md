@@ -4,7 +4,7 @@
 
 # Windows account registration over SSH
 
-**LabGate** lets researchers and students create their own local accounts on a shared Windows GPU workstation. Administrators configure Windows OpenSSH once. Each member picks a username and sets a personal password in the terminal, so there are no temporary passwords to distribute.
+**Lab members share a GPU workstation and sign in with individual accounts.** LabGate lets researchers and students choose a username and set a password in an SSH terminal. Administrators configure Windows OpenSSH once, without having to create each account or distribute temporary passwords.
 
 **Register through `labjoin` once. Use your own account from then on.** The shared account can only open the registration form over SSH. On success, the form prints the new SSH login command and the session closes. LabGate uses the existing SSH port. Members need only an interactive SSH client.
 
@@ -74,7 +74,9 @@ Enter the **personal password** you just chose. If the connection dropped after 
 | Software | A running Windows OpenSSH Server and 64-bit Windows PowerShell 5.1 for staging |
 | Network | A private IPv4 destination and one trusted private client subnet, `/16` through `/32` |
 
-LabGate provisions standard local accounts. Windows controls file access. GPU allocation, job scheduling and resource isolation require separate tools or policies.
+### How does LabGate fit into a shared computing environment?
+
+When a research group uses a Windows workstation as a shared GPU server, LabGate creates a standard local account for each member. Researchers sign in and run programs under their own Windows identities. Windows controls file access. GPU allocation, job scheduling and resource isolation require separate tools or policies.
 
 ### Build and preview the OpenSSH rules
 
