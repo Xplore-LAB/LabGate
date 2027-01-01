@@ -1,6 +1,6 @@
 //go:build !preview
 
-package main
+package labgate
 
 import (
 	"encoding/json"
@@ -62,7 +62,8 @@ func loadConfig() (config, error) {
 	return cfg, nil
 }
 
-func main() {
+// Run dispatches the selected LabGate command.
+func Run() {
 	if len(os.Args) != 2 {
 		fmt.Println("LabGate | demo · version · signup · service")
 		return

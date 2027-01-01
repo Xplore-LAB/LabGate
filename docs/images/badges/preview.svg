@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="87" height="26" viewBox="0 0 87 26" role="img" aria-label="Preview">
+  <rect width="87" height="26" rx="6" fill="#114944"/>
+  <g transform="translate(7 5) scale(.66667)" fill="none" stroke="#63eed3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 3h6M10 3v6L4 19c-.6 1 .1 2 1.2 2h13.6c1.1 0 1.8-1 1.2-2L14 9V3M7.5 14h9"/>
+  </g>
+  <text x="53.5" y="17.2" text-anchor="middle" fill="#f4faff" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600">Preview</text>
+</svg>

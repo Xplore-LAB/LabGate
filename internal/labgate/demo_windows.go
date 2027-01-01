@@ -1,4 +1,4 @@
-package main
+package labgate
 
 // The example host belongs to the documentation range. No broker is contacted.
 func runDemo() bool {

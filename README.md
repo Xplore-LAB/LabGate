@@ -15,7 +15,10 @@
 新成员在自己的 SSH 客户端里选择用户名并设置密码。管理员无需逐个创建账号，也无需分发初始密码。
 
 <p align="center">
-  <a href="docs/REVIEW.md"><img src="docs/images/status.svg" width="408" alt="开发预览版 · Windows x64 · Go 1.26+ · MIT"></a>
+  <a href="docs/REVIEW.md" title="开发预览版与验证范围"><img src="docs/images/badges/preview.svg" width="87" height="26" alt="Preview"></a>
+  <a href="docs/WINDOWS.md" title="Windows x64 部署指南"><img src="docs/images/badges/windows.svg" width="107" height="26" alt="Windows x64"></a>
+  <a href="go.mod" title="Go 1.26+ 模块依赖"><img src="docs/images/badges/go.svg" width="78" height="26" alt="Go 1.26+"></a>
+  <a href="LICENSE" title="MIT 许可证"><img src="docs/images/badges/mit.svg" width="61" height="26" alt="MIT"></a>
 </p>
 
 <p align="center">
@@ -24,10 +27,10 @@
     <img src="docs/images/registration.gif" width="632" alt="LabGate 本地演示。输入虚构姓名和用户名 nova26，两次输入的密码均隐藏。最后显示示例命令 ssh nova26@192.0.2.10，未创建真实账号。">
   </picture>
   <br>
-  <sub>本地演示，使用虚构信息 · <a href="docs/images/signup.png">静态截图</a> · <a href="docs/images/retry.png">密码重试</a> · <a href="demo_windows.go">演示源码</a></sub>
+  <sub>本地演示，使用虚构信息 · <a href="docs/images/signup.png">静态截图</a> · <a href="docs/images/retry.png">密码重试</a> · <a href="internal/labgate/demo_windows.go">演示源码</a></sub>
 </p>
 
-## 成员注册
+## <picture><img src="docs/images/icons/register.svg" width="34" height="26" align="absmiddle" alt=""></picture>成员注册
 
 如果工作站已启用 LabGate，直接在 Windows、macOS 或 Linux 终端操作，无需下载源码。请把 `192.0.2.10` 换成工作站地址，首次连接时向管理员核对 SSH 主机指纹。
 
@@ -64,7 +67,7 @@ ssh nova26@192.0.2.10
 
 </details>
 
-## 本地演示
+## <picture><img src="docs/images/icons/demo.svg" width="34" height="26" align="absmiddle" alt=""></picture>本地演示
 
 在装有 Git 和 **Go 1.26 或更高版本**的 Windows x64 电脑上打开 PowerShell。演示无需管理员权限或 SSH 服务。
 
@@ -78,7 +81,7 @@ go run -tags preview .
 
 用虚构信息填表。故意输错一次确认密码，表单会保留姓名和用户名，只让你重填密码。看到「模拟完成，未创建任何账号」后按回车退出。`preview` 构建不包含注册服务或 Windows 账号管理代码。
 
-## 管理员部署
+## <picture><img src="docs/images/icons/deploy.svg" width="34" height="26" align="absmiddle" alt=""></picture>管理员部署
 
 > [!IMPORTANT]
 > **开发预览版 `0.1.0-dev`。** 定制版已在现有工作站完成真实注册和个人登录测试。通用安装与回退流程尚未在全新 Windows 环境中完整验证。请先在隔离虚拟机中演练，保留快照和本地管理员控制台。[查看验证范围](docs/REVIEW.md)
@@ -107,18 +110,20 @@ go build -trimpath -buildvcs=false -o bin/labgate.exe .
 - **权限检查。** 验证 `labjoin` 只能打开表单，个人账号能正常登录。SSH 规则只约束 SSH 会话。请另行核查 SMB、共享目录和其他接受本地账号的服务。
 - **注册限额。** 每次注册限时 4 分钟，每个服务实例在任意连续 60 分钟内最多成功创建 6 个账号。重启服务会清空计数。
 
-## 工作原理
+## <picture><img src="docs/images/icons/architecture.svg" width="34" height="26" align="absmiddle" alt=""></picture>工作原理
 
 LabGate 负责实验室算力共享中的账号注册。课题组成员以各自的 Windows 身份运行程序，文件访问由 Windows 权限控制。GPU 分配、作业排队和资源隔离需另行配置。
 
 | 组件 | 权限与职责 |
 | --- | --- |
 | [入口规则](deploy/gate.rules) | `labjoin` 是普通账号。`ForceCommand` 只允许启动注册表单，入口规则禁用 SFTP 和端口转发。 |
-| [终端表单](form_windows.go) | 只提交姓名、用户名和密码。成员无法指定用户组或权限级别。 |
-| [本机通信](service_windows.go) | 命名管道限制请求方，表单通过 TLS 1.3 验证[服务实例身份](identity.go)。 |
-| [账号创建](accounts_windows.go) | `LabGateEnroll` 以 `LocalSystem` 运行。新账号加入本地 Users 组和 `labmembers` 后才启用。 |
+| [终端表单](internal/labgate/form_windows.go) | 只提交姓名、用户名和密码。成员无法指定用户组或权限级别。 |
+| [本机通信](internal/labgate/service_windows.go) | 命名管道限制请求方，表单通过 TLS 1.3 验证[服务实例身份](internal/labgate/identity.go)。 |
+| [账号创建](internal/labgate/accounts_windows.go) | `LabGateEnroll` 以 `LocalSystem` 运行。新账号加入本地 Users 组和 `labmembers` 后才启用。 |
 
-## 参与开发
+## <picture><img src="docs/images/icons/contribute.svg" width="34" height="26" align="absmiddle" alt=""></picture>参与开发
+
+[程序入口](main.go) · [核心源码与测试](internal/labgate) · [部署脚本](deploy)
 
 欢迎通过 [Issues](https://github.com/Xplore-LAB/LabGate/issues) 提交可复现的问题。请附上相关版本、复现步骤与脱敏输出。涉及安全问题时，请按[安全说明](SECURITY.md)私下报告。
 
@@ -142,4 +147,4 @@ go build -trimpath -buildvcs=false -tags preview -o bin/LabGate-Demo.exe .
 
 </details>
 
-[MIT 许可证](LICENSE) · [第三方许可](THIRD_PARTY.md) · [English — Windows account provisioning over SSH](README.en.md)
+[MIT 许可证](LICENSE) · [第三方许可](docs/licenses/README.md) · [English — Windows account provisioning over SSH](README.en.md)

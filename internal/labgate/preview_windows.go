@@ -1,14 +1,14 @@
 //go:build preview
 
-package main
+package labgate
 
 import (
 	"golang.org/x/sys/windows"
 	"os"
 )
 
-// This build excludes the account API, service, named pipe and deployment paths.
-func main() {
+// Run starts the local demo without the account API, service or named pipe.
+func Run() {
 	if len(os.Args) != 1 {
 		writeText("本程序仅用于演示，请直接运行，不需要参数。\r\n")
 		os.Exit(2)

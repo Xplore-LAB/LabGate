@@ -1,6 +1,6 @@
 //go:build !preview
 
-package main
+package labgate
 
 import (
 	"context"

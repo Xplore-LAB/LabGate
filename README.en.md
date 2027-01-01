@@ -15,7 +15,10 @@
 Registration and sign-in use the same Windows OpenSSH port. Administrators no longer need to create accounts by hand or distribute temporary passwords.
 
 <p align="center">
-  <a href="docs/REVIEW.md"><img src="docs/images/status.svg" width="408" alt="Developer preview · Windows x64 · Go 1.26+ · MIT"></a>
+  <a href="docs/REVIEW.md" title="Developer preview and test coverage"><img src="docs/images/badges/preview.svg" width="87" height="26" alt="Preview"></a>
+  <a href="docs/WINDOWS.md" title="Windows x64 deployment guide"><img src="docs/images/badges/windows.svg" width="107" height="26" alt="Windows x64"></a>
+  <a href="go.mod" title="Go 1.26+ module requirements"><img src="docs/images/badges/go.svg" width="78" height="26" alt="Go 1.26+"></a>
+  <a href="LICENSE" title="MIT License"><img src="docs/images/badges/mit.svg" width="61" height="26" alt="MIT"></a>
 </p>
 
 <p align="center">
@@ -24,10 +27,10 @@ Registration and sign-in use the same Windows OpenSSH port. Administrators no lo
     <img src="docs/images/registration.gif" width="632" alt="The local demo takes a fictional name and username, hides both password entries and prints ssh nova26@192.0.2.10 without creating an account.">
   </picture>
   <br>
-  <sub>Local demo with fictional data · <a href="docs/images/signup.png">Still image</a> · <a href="docs/images/retry.png">Password retry</a> · <a href="demo_windows.go">Demo source</a></sub>
+  <sub>Local demo with fictional data · <a href="docs/images/signup.png">Still image</a> · <a href="docs/images/retry.png">Password retry</a> · <a href="internal/labgate/demo_windows.go">Demo source</a></sub>
 </p>
 
-## Registration
+## <picture><img src="docs/images/icons/register.svg" width="34" height="26" align="absmiddle" alt=""></picture>Registration
 
 If your lab already runs LabGate, open a terminal on Windows, macOS or Linux. You can register without downloading the project. Replace `192.0.2.10` with your workstation address. Verify the SSH host key fingerprint with your administrator before accepting it.
 
@@ -64,7 +67,7 @@ See the [troubleshooting guide (中文)](docs/USAGE.md) for more examples.
 
 </details>
 
-## Local demo
+## <picture><img src="docs/images/icons/demo.svg" width="34" height="26" align="absmiddle" alt=""></picture>Local demo
 
 Open PowerShell on **Windows x64** with Git and **Go 1.26 or later** installed. The demo runs as a regular user without an SSH server.
 
@@ -78,7 +81,7 @@ Alternatively, [download the source ZIP](https://github.com/Xplore-LAB/LabGate/a
 
 Try fictional details and mistype the password confirmation. The form keeps your name and username and prompts for both passwords again. Press Enter to exit when you see `模拟完成，未创建任何账号` (demo complete, no account created). The `preview` build excludes the registration service and Windows account APIs.
 
-## Deployment
+## <picture><img src="docs/images/icons/deploy.svg" width="34" height="26" align="absmiddle" alt=""></picture>Deployment
 
 > [!IMPORTANT]
 > **Developer preview `0.1.0-dev`.** A customized build has completed real registration and personal login on an existing workstation. The generic installation and rollback procedure still needs end-to-end testing on a clean Windows host. Start with an isolated VM snapshot and keep a local administrator console open. [Test coverage (中文)](docs/REVIEW.md)
@@ -107,18 +110,20 @@ Look for `Match User labjoin` and a `ForceCommand` rule pointing to `labgate.exe
 - **Permissions.** Confirm that `labjoin` opens only the form and that a personal account can sign in. SSH rules apply only to SSH sessions. Review SMB, shared folders and other services that accept local credentials.
 - **Capacity.** Sessions last up to four minutes. Each service instance allows six successful registrations per rolling hour. Restarting the service resets the counter.
 
-## How it works
+## <picture><img src="docs/images/icons/architecture.svg" width="34" height="26" align="absmiddle" alt=""></picture>How it works
 
 LabGate handles Windows account provisioning for research labs. Each member runs programs under their own Windows identity. Windows controls file access. GPU allocation, job scheduling and resource isolation require separate tools or policies.
 
 | Component | Responsibility |
 | --- | --- |
 | [OpenSSH rules](deploy/gate.rules) | `labjoin` is a standard account. `ForceCommand` starts only the form. The rules block SFTP and forwarding. |
-| [Terminal form](form_windows.go) | Sends only a name, a username and a password. Members cannot choose groups or privilege levels. |
-| [Local transport](service_windows.go) | A Windows named pipe restricts callers. The form verifies the [service instance](identity.go) using TLS 1.3. |
-| [Account creation](accounts_windows.go) | `LabGateEnroll` runs as `LocalSystem`. It creates a disabled standard account, adds it to the local Users group and `labmembers`, then enables it. |
+| [Terminal form](internal/labgate/form_windows.go) | Sends only a name, a username and a password. Members cannot choose groups or privilege levels. |
+| [Local transport](internal/labgate/service_windows.go) | A Windows named pipe restricts callers. The form verifies the [service instance](internal/labgate/identity.go) using TLS 1.3. |
+| [Account creation](internal/labgate/accounts_windows.go) | `LabGateEnroll` runs as `LocalSystem`. It creates a disabled standard account, adds it to the local Users group and `labmembers`, then enables it. |
 
-## Contributing
+## <picture><img src="docs/images/icons/contribute.svg" width="34" height="26" align="absmiddle" alt=""></picture>Contributing
+
+[Entry point](main.go) · [Source and tests](internal/labgate) · [Deployment scripts](deploy)
 
 Open an [issue](https://github.com/Xplore-LAB/LabGate/issues) with relevant versions, minimal steps to reproduce the problem and redacted output. For security concerns, follow the [private reporting instructions (中文)](SECURITY.md).
 
@@ -142,4 +147,4 @@ go build -trimpath -buildvcs=false -tags preview -o bin/LabGate-Demo.exe .
 
 </details>
 
-[MIT License](LICENSE) · [Third-party notices](THIRD_PARTY.md) · [简体中文](README.md)
+[MIT License](LICENSE) · [Third-party notices](docs/licenses/README.md) · [简体中文](README.md)
