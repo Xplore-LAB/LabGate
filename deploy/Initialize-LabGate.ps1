@@ -34,7 +34,7 @@ if($machine.PartOfDomain -or $machine.DomainRole -ge 4){throw 'Standalone workst
 if(-not (Get-NetIPAddress -AddressFamily IPv4 -IPAddress $Server -ErrorAction SilentlyContinue)){throw 'Server IP not found on this workstation.'}
 $dir='C:\ProgramData\LabGate'
 $binary=Join-Path $PSScriptRoot '..\bin\labgate.exe'
-if(!(Test-Path -LiteralPath $binary -PathType Leaf)){throw 'Build bin\labgate.exe first.'}
+if(!(Test-Path -LiteralPath $binary -PathType Leaf)){throw 'Missing bin\labgate.exe. Extract the full Windows x64 release ZIP, or build from source.'}
 if(Test-Path -LiteralPath $dir){throw 'Destination exists. Refusing to overwrite.'}
 if(Get-LocalUser -Name labjoin -ErrorAction SilentlyContinue){throw 'Registration user exists.'}
 foreach($group in @('labregistrars','labmembers')){

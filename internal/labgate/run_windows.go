@@ -15,7 +15,7 @@ import (
 )
 
 const (
-	version = "0.1.0-dev"
+	version = "0.1.0-preview.1"
 	home    = "C:\\ProgramData\\LabGate"
 	gate    = "labjoin"
 

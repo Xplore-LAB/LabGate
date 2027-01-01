@@ -8,6 +8,11 @@
   <a href="SECURITY.md">安全说明</a>
 </p>
 
+<p align="center">
+  <strong><a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/LabGate-v0.1.0-preview.1-windows-x64.zip">下载 Windows x64 免编译部署包</a></strong> ·
+  <a href="https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.1">预发布版 v0.1.0-preview.1</a>
+</p>
+
 # 通过 SSH 自助注册 Windows 本地账号
 
 **实验室共用一台 GPU 工作站，每个人用自己的账号。** LabGate 在现有的 Windows OpenSSH 端口提供注册入口 `labjoin`。这个账号只打开注册表单，注册成功后显示个人登录命令并断开连接。
@@ -69,40 +74,49 @@ ssh nova26@192.0.2.10
 
 ## <picture><img src="docs/images/icons/demo.svg" width="34" height="26" align="absmiddle" alt=""></picture>本地演示
 
-在装有 Git 和 **Go 1.26 或更高版本**的 Windows x64 电脑上打开 PowerShell。演示无需管理员权限或 SSH 服务。
-
-```powershell
-git clone https://github.com/Xplore-LAB/LabGate.git
-cd LabGate
-go run -tags preview .
-```
-
-也可[下载源码 ZIP](https://github.com/Xplore-LAB/LabGate/archive/refs/heads/main.zip)，解压后在含 `go.mod` 的目录运行最后一行。首次编译可能需要下载依赖。
-
-用虚构信息填表。故意输错一次确认密码，表单会保留姓名和用户名，只让你重填密码。看到「模拟完成，未创建任何账号」后按回车退出。`preview` 构建不包含注册服务或 Windows 账号管理代码。
+[下载 Windows x64 部署包](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/LabGate-v0.1.0-preview.1-windows-x64.zip)，完整解压后双击 `bin\LabGate-Demo.exe`。演示无需管理员权限、Go 或 SSH 服务。请只输入虚构信息，演示不会创建账号。按回车退出。
 
 ## <picture><img src="docs/images/icons/deploy.svg" width="34" height="26" align="absmiddle" alt=""></picture>管理员部署
 
 > [!IMPORTANT]
-> **开发预览版 `0.1.0-dev`。** 定制版已在现有工作站完成真实注册和个人登录测试。通用安装与回退流程尚未在全新 Windows 环境中完整验证。请先在隔离虚拟机中演练，保留快照和本地管理员控制台。[查看验证范围](docs/REVIEW.md)
+> **v0.1.0-preview.1 为预发布版。** 已在现有工作站验证定制版注册与登录。通用预装和回退流程尚未在全新 Windows 主机上完整验证。请先在隔离虚拟机中测试，保留快照和本地管理员控制台。[验证范围](docs/REVIEW.md)
 
-- **主机**　未加入域的 Windows x64 工作站，系统盘为 C 盘，使用本地账号。
-- **软件**　Windows OpenSSH Server 已启动，使用 64 位 Windows PowerShell 5.1 预装。
-- **网络**　一个私有 IPv4 地址和一个可信的客户端内网网段（`/16` 至 `/32`）。
+### 1. 下载并检查部署包
 
-### 编译并预览 SSH 规则
+下载 [LabGate-v0.1.0-preview.1-windows-x64.zip](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/LabGate-v0.1.0-preview.1-windows-x64.zip) 和 [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/SHA256SUMS.txt)。选择带 `windows-x64` 的 ZIP，GitHub 自动生成的 `Source code` 只含源码。**部署无需 Git 或 Go。**
 
-在源码根目录运行以下命令。地址和网段仅供示例。预览不会创建账号、安装服务或重启 SSH。
+准备一台未加入域的 Windows x64 工作站，系统盘为 C 盘，Windows OpenSSH Server 已启动。按[校验说明](docs/WINDOWS.md)核对 ZIP 的 SHA-256，完整解压到新目录。以管理员身份打开 **64 位 Windows PowerShell 5.1**，进入同时包含 `bin` 和 `deploy` 的目录。
 
 ```powershell
-go mod download
-go mod verify
-go build -trimpath -buildvcs=false -o bin/labgate.exe .
 .\bin\labgate.exe version
-.\deploy\Initialize-LabGate.ps1 -Server 192.168.33.8 -Network 192.168.33.0/24
+.\deploy\Test-Preview.ps1
 ```
 
-确认输出包含 `Match User labjoin` 和指向 `labgate.exe signup` 的 `ForceCommand` 规则。随后按[部署与回退指南](docs/WINDOWS.md)预装。入口账号此时仍处于禁用状态。手动合并规则并确认管理员仍可登录后，再在隔离环境中启用和验收。
+应看到 `LabGate 0.1.0-preview.1` 和 `Preview policy checks passed.`。如果脚本被阻止或检查失败，请先查看[部署指南](docs/WINDOWS.md)，暂勿预装。
+
+### 2. 设置地址并预装
+
+将 `$server` 换成工作站的私有 IPv4 地址，`$network` 换成允许注册的客户端网段。首次建议用一台测试电脑的 IP 加 `/32`。先预览规则，这一步不更改系统。
+
+```powershell
+$server = '192.168.33.8'
+$network = '192.168.33.20/32'
+.\deploy\Initialize-LabGate.ps1 -Server $server -Network $network
+```
+
+确认地址、`Match User labjoin` 和 `ForceCommand` 规则正确后，在同一窗口运行下方命令，按提示设置至少 20 个字符的组内口令。
+
+```powershell
+.\deploy\Initialize-LabGate.ps1 -Server $server -Network $network -Stage
+```
+
+预装会创建禁用的注册账号、专用组和手动启动的服务，生成 `C:\ProgramData\LabGate\labgate.conf`。现有 SSH 配置保持不变。
+
+### 3. 合并规则，验证后开放
+
+先备份实际使用的 `sshd_config`。按[启用与回退步骤](docs/WINDOWS.md)手动合并生成的规则，检查语法、有效权限及管理员登录，再启动服务、重启 SSH 并在隔离环境启用 `labjoin`。**不要用配置片段覆盖整个文件。**
+
+用测试客户端按[成员注册](#成员注册)完成一次注册和个人登录，核实公共入口只能填写表单。验收通过后，再向成员提供真实地址、主机指纹和单独传递的组内口令。
 
 ### 开放注册前
 
@@ -128,7 +142,18 @@ LabGate 负责实验室算力共享中的账号注册。课题组成员以各自
 欢迎通过 [Issues](https://github.com/Xplore-LAB/LabGate/issues) 提交可复现的问题。请附上相关版本、复现步骤与脱敏输出。涉及安全问题时，请按[安全说明](SECURITY.md)私下报告。
 
 <details>
-<summary><strong>运行测试与构建独立演示程序</strong></summary>
+<summary><strong>从源码运行、构建和测试（仅开发者需要 Go）</strong></summary>
+
+在 Windows x64 上安装 Git 和 Go 1.26 或更高版本。以下命令仅用于源码开发。
+
+```powershell
+git clone https://github.com/Xplore-LAB/LabGate.git
+cd LabGate
+go mod download
+go mod verify
+go run -tags preview .
+go build -trimpath -buildvcs=false -o bin/labgate.exe .
+```
 
 在 Windows x64 上运行。测试模拟开户，不创建 Windows 用户。完整测试需要当前用户有权创建和连接临时本机命名管道。
 

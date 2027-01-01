@@ -5,8 +5,8 @@ LabGate 让同学通过 SSH 自行创建 Windows 普通账号。管理员在工�
 | 你想做什么 | 从哪里开始 |
 | --- | --- |
 | 在已经开放的工作站上注册 | 看第一节。电脑能运行 `ssh` 即可，无需下载任何压缩包 |
-| 先在本地看看注册界面 | 看第二节。用源码运行演示版 |
-| 给自己的实验室部署 | 看第三节。克隆仓库或通过 GitHub 的 Code → Download ZIP 下载源码 |
+| 先在本地看看注册界面 | 看第二节。下载免编译包并打开演示程序 |
+| 给自己的实验室部署 | 看第三节。管理员在工作站上部署一次 |
 
 ## 一、同学如何注册和登录
 
@@ -56,28 +56,12 @@ ssh nova26@192.0.2.10
 
 ## 二、只想试用表单
 
-在 Windows x64 上安装 Go 1.26 或更高版本，在含 `go.mod` 的目录打开 PowerShell，运行 `go run -tags preview .`。若已按 [README](../README.md) 编译好演示版，也可以直接双击 `LabGate-Demo.exe`。
-
-只填写虚构姓名、用户名和测试密码。看到「模拟完成，未创建任何账号」后，按回车退出。演示程序不连接服务器，屏幕末尾的命令只作示例。
+在 Windows x64 电脑上下载 [LabGate-v0.1.0-preview.1-windows-x64.zip](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/LabGate-v0.1.0-preview.1-windows-x64.zip)，按[部署指南](WINDOWS.md)校验并完整解压。双击 `bin\LabGate-Demo.exe`，无需管理员权限或 Go 环境。填写虚构信息。看到「模拟完成，未创建任何账号」后按回车退出，示例命令无需执行。
 
 ## 三、管理员如何部署
 
-1. 在隔离的 Windows x64 测试机上准备已运行的 OpenSSH、Windows PowerShell 5.1 和 Go 1.26 或更新版本。解压源码包，在含 `go.mod` 的目录打开 PowerShell。
-2. 执行下方命令，编译完整工具并验证配置模板。这组命令不创建系统账号，也不重启 SSH。
+1. 下载预编译 ZIP，在一台隔离测试机上核对文件校验值，完整解压并检查版本和配置模板。
+2. 在 64 位 Windows PowerShell 5.1 中设置目标地址和测试客户端网段，先预览，再预装。预装后入口仍然禁用。
+3. 备份并合并 SSH 规则，验证管理员访问、受限注册和个人登录。通过后，再向成员分发地址和主机指纹，另行传递组内口令。
 
-```powershell
-go mod download
-go mod verify
-go test ./...
-go build -trimpath -buildvcs=false -o bin/labgate.exe .
-.\bin\labgate.exe demo
-.\deploy\Test-Preview.ps1
-```
-
-   如果本机禁止执行脚本，请先核对脚本内容和组织的执行策略。仅在策略允许时，可在项目根目录运行 `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\deploy\Test-Preview.ps1`，只对这一次预览设置执行策略。
-
-3. 按 [Windows 部署与回退说明](WINDOWS.md) 设置工作站私有地址、可信来源网段和入口口令。预装后入口保持禁用，需由管理员合并并验证 SSH 规则，再在隔离环境中启用。保留本地管理员恢复通道。
-4. 试注册一个普通账号，验证个人登录正常，公共入口仅显示注册表单，无法执行自选命令、传文件或转发端口。确认管理员原有登录方式仍然可用。
-5. 验收后向同学提供实际注册命令、网络要求和主机指纹。组内口令单独传递。无需分发服务程序或收集个人密码。
-
-当前版本仍处于开发预览阶段，尚未在全新的 Windows 测试机上完成真实开户与回退验收。详见[测试范围](REVIEW.md)。
+完整命令见[Windows 部署与回退指南](WINDOWS.md)。本版为预发布版，请阅读[验证范围](REVIEW.md)。
