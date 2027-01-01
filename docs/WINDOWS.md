@@ -1,6 +1,6 @@
 # Windows x64 部署与回退
 
-[English](WINDOWS.en.md) · [下载部署包](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/LabGate-v0.1.0-preview.1-windows-x64.zip) · [发布说明](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.1)
+[English](WINDOWS.en.md) · [下载部署包](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip) · [发布说明](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2)
 
 LabGate 处于开发预览阶段。部署包已包含可执行程序，部署无需 Go 或 Git。以下部署步骤尚未在全新测试机上完成全流程验收。请先用虚拟机快照测试，保留本地管理员控制台和原 SSH 配置。不要直接覆盖现有工作站。
 
@@ -23,10 +23,10 @@ SSH 注册账号无法区分不同持有者。请单独传递组内口令，离�
 
 ### 1. 核对文件并解压
 
-下载 [LabGate-v0.1.0-preview.1-windows-x64.zip](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/LabGate-v0.1.0-preview.1-windows-x64.zip) 和 [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/SHA256SUMS.txt)。在下载目录打开 PowerShell，执行下方命令并与发布页及校验文件中的完整散列值比对。不一致时停止使用。
+下载 [LabGate-v0.1.0-preview.2-windows-x64.zip](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip) 和 [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt)。在下载目录打开 PowerShell，执行下方命令并与发布页及校验文件中的完整散列值比对。不一致时停止使用。
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath '.\LabGate-v0.1.0-preview.1-windows-x64.zip').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\LabGate-v0.1.0-preview.2-windows-x64.zip').Hash
 ```
 
 本预发布包未做 Authenticode 签名。请核对来源、检查脚本并遵守组织策略。若 Windows 标记了互联网来源，仅在确认可信且组织允许时，在 ZIP 的属性中选择“解除锁定”，再完整解压到仅由管理员控制的新目录。不要从压缩包内直接运行文件。
@@ -38,7 +38,7 @@ SSH 注册账号无法区分不同持有者。请单独传递组内口令，离�
 .\deploy\Test-Preview.ps1
 ```
 
-确认版本为 `LabGate 0.1.0-preview.1`，配置测试输出 `Preview policy checks passed.`。要单独体验表单，可双击 `bin\LabGate-Demo.exe`，仅填写虚构内容。
+确认版本为 `LabGate 0.1.0-preview.2`，配置测试输出 `Preview policy checks passed.`。要单独体验表单，可双击 `bin\LabGate-Demo.exe`，仅填写虚构内容。
 
 ### 2. 预览并预装
 

@@ -1,15 +1,15 @@
 # Deploy and roll back LabGate on Windows x64
 
-[简体中文](WINDOWS.md) · [Windows x64 ZIP](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/LabGate-v0.1.0-preview.1-windows-x64.zip) · [Release notes](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.1)
+[简体中文](WINDOWS.md) · [Windows x64 ZIP](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip) · [Release notes](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2)
 
 This prerelease targets a standalone Windows x64 workstation with local accounts, a C: system drive, a running Windows OpenSSH Server and 64-bit Windows PowerShell 5.1. No Go installation is required. Test first on an isolated VM with a snapshot and a local administrator console. See [test coverage (中文)](REVIEW.md).
 
 ## 1. Verify and extract
 
-Download the ZIP and [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/SHA256SUMS.txt). In the download directory, compare the full SHA-256 value with the release notes and checksum file. Stop on a mismatch.
+Download the ZIP and [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt). In the download directory, compare the full SHA-256 value with the release notes and checksum file. Stop on a mismatch.
 
 ```powershell
-(Get-FileHash -Algorithm SHA256 -LiteralPath '.\LabGate-v0.1.0-preview.1-windows-x64.zip').Hash
+(Get-FileHash -Algorithm SHA256 -LiteralPath '.\LabGate-v0.1.0-preview.2-windows-x64.zip').Hash
 ```
 
 The executables and scripts are unsigned. Review the source and scripts, and follow your organization's policy. If the ZIP carries an Internet mark, use Properties → Unblock only after confirming its origin and only where permitted. Extract all files to a fresh administrator-controlled directory.
@@ -21,7 +21,7 @@ Open elevated 64-bit Windows PowerShell 5.1 in the folder containing `bin` and `
 .\deploy\Test-Preview.ps1
 ```
 
-Expect `LabGate 0.1.0-preview.1` and `Preview policy checks passed.`. To try only the form, run `bin\LabGate-Demo.exe` with fictional details.
+Expect `LabGate 0.1.0-preview.2` and `Preview policy checks passed.`. To try only the form, run `bin\LabGate-Demo.exe` with fictional details.
 
 ## 2. Preview and stage
 

@@ -1,4 +1,4 @@
-//go:build !preview
+//go:build windows && !preview
 
 package labgate
 

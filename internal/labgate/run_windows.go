@@ -15,9 +15,7 @@ import (
 )
 
 const (
-	version = "0.1.0-preview.1"
-	home    = "C:\\ProgramData\\LabGate"
-	gate    = "labjoin"
+	home = "C:\\ProgramData\\LabGate"
 
 	serviceName = "LabGateEnroll"
 	channel     = "\\\\.\\pipe\\LabGate-enroll-v1"

@@ -1,0 +1,28 @@
+[Unit]
+Description=LabGate local SSH registration broker
+After=local-fs.target
+ConditionPathExists=/etc/labgate/settings
+
+[Service]
+Type=simple
+ExecStart=/usr/local/libexec/labgate/labgate service
+User=root
+Group=root
+RuntimeDirectory=labgate
+RuntimeDirectoryMode=0755
+UMask=0077
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX
+RestrictSUIDSGID=yes
+LockPersonality=yes
+LimitCORE=0
+Restart=no
+
+[Install]
+WantedBy=multi-user.target

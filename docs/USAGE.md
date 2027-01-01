@@ -1,6 +1,6 @@
 # LabGate 使用指南
 
-LabGate 让同学通过 SSH 自行创建 Windows 普通账号。管理员在工作站部署一次，同学在自己的电脑上完成注册，以后直接用个人账号登录。
+LabGate 让同学通过 SSH 自行创建 Windows 或 Linux 普通账号。管理员在工作站部署一次，同学在自己的电脑上完成注册，以后直接用个人账号登录。
 
 | 你想做什么 | 从哪里开始 |
 | --- | --- |
@@ -49,19 +49,21 @@ ssh nova26@192.0.2.10
 | --- | --- |
 | 已经有个人账号 | 直接登录。忘记密码时联系管理员，不要重复注册 |
 | 提示用户名已被占用 | 先确认自己是否注册过。若是重名，换一个用户名即可 |
-| 提示密码未通过 Windows 本机策略检查 | 工作站可能另有密码要求，请按管理员提供的要求重新设置 |
+| 提示密码未通过 主机密码策略检查 | 工作站可能另有密码要求，请按管理员提供的要求重新设置 |
 | 提示需要交互终端 | 在终端直接运行注册命令，去掉大写 `-T` |
 | 输入组内口令后仍无法进入表单 | 检查入口名、地址和网络。若提示 `Permission denied (publickey)`，请管理员检查入口的密码认证配置 |
 | 没看到成功提示就断开了 | 若已经提交密码，先用拟注册的个人账号试登录。仍不确定时联系管理员核对 |
 
 ## 二、只想试用表单
 
-在 Windows x64 电脑上下载 [LabGate-v0.1.0-preview.1-windows-x64.zip](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.1/LabGate-v0.1.0-preview.1-windows-x64.zip)，按[部署指南](WINDOWS.md)校验并完整解压。双击 `bin\LabGate-Demo.exe`，无需管理员权限或 Go 环境。填写虚构信息。看到「模拟完成，未创建任何账号」后按回车退出，示例命令无需执行。
+在 Linux x64 上下载 [Linux 部署包](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz)，按 [Linux 指南](LINUX.md) 校验并解压。在解压目录运行 `./bin/labgate-demo`，无需 sudo。
+
+在 Windows x64 电脑上下载 [LabGate-v0.1.0-preview.2-windows-x64.zip](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip)，按[部署指南](WINDOWS.md)校验并完整解压。双击 `bin\LabGate-Demo.exe`，无需管理员权限或 Go 环境。填写虚构信息。看到「模拟完成，未创建任何账号」后按回车退出，示例命令无需执行。
 
 ## 三、管理员如何部署
 
-1. 下载预编译 ZIP，在一台隔离测试机上核对文件校验值，完整解压并检查版本和配置模板。
-2. 在 64 位 Windows PowerShell 5.1 中设置目标地址和测试客户端网段，先预览，再预装。预装后入口仍然禁用。
+1. 按平台下载 Linux 压缩包或 Windows ZIP，在一台隔离测试机上核对文件校验值，完整解压并检查版本和配置模板。
+2. 在 Linux Bash 或 64 位 Windows PowerShell 5.1 中设置目标地址和测试客户端网段，先预览，再预装。预装后入口仍然禁用。
 3. 备份并合并 SSH 规则，验证管理员访问、受限注册和个人登录。通过后，再向成员分发地址和主机指纹，另行传递组内口令。
 
-完整命令见[Windows 部署与回退指南](WINDOWS.md)。本版为预发布版，请阅读[验证范围](REVIEW.md)。
+完整命令见 [Linux 部署与回退指南](LINUX.md) 或 [Windows 部署与回退指南](WINDOWS.md)。本版为预发布版，请阅读[验证范围](REVIEW.md)。
