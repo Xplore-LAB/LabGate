@@ -2,8 +2,8 @@
 
 <img src="docs/images/wordmark.svg" alt="LabGate" width="75%">
 
-<p>实验室共享算力，每个人用自己的账号。<br>
-<em>Self-service SSH accounts for shared GPU workstations</em></p>
+<p><strong>共享算力，独立账号</strong><br>
+<em>Self-service SSH accounts for shared GPU servers</em></p>
 
 [![GitHub Stars][badge-stars]](https://github.com/Xplore-LAB/LabGate/stargazers) [![GitHub Watchers][badge-watchers]](https://github.com/Xplore-LAB/LabGate/watchers) [![GitHub Forks][badge-forks]](https://github.com/Xplore-LAB/LabGate/forks) [![Go 1.26+][badge-go]](go.mod) [![MIT License][badge-license]](LICENSE)
 

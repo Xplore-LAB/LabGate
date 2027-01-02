@@ -2,7 +2,7 @@
 
 <img src="docs/images/wordmark.svg" alt="LabGate" width="75%">
 
-<p>One shared GPU workstation. A personal account for every lab member.<br>
+<p><strong>Shared GPUs. Personal accounts.</strong><br>
 <em>Self-service SSH registration for Linux and Windows</em></p>
 
 [![GitHub Stars][badge-stars]](https://github.com/Xplore-LAB/LabGate/stargazers) [![GitHub Watchers][badge-watchers]](https://github.com/Xplore-LAB/LabGate/watchers) [![GitHub Forks][badge-forks]](https://github.com/Xplore-LAB/LabGate/forks) [![Go 1.26+][badge-go]](go.mod) [![MIT License][badge-license]](LICENSE)
