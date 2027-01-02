@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 954 238" width="954" height="238" role="img" aria-labelledby="name">
+  <title id="name">LabGate</title>
+  <defs>
+    <linearGradient id="frame" x2=".6" y2="1">
+      <stop stop-color="#9fecff"/><stop offset=".32" stop-color="#68b8f6"/><stop offset="1" stop-color="#1f5abd"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".3" y2="1">
+      <stop stop-color="#74b4e8"/><stop offset=".55" stop-color="#315ebb"/><stop offset="1" stop-color="#143877"/>
+    </linearGradient>
+    <linearGradient id="sky" x1=".1" y1="1" x2=".92" y2="0">
+      <stop stop-color="#b0f5ee"/><stop offset=".45" stop-color="#87d3fa"/><stop offset="1" stop-color="#e4f6ff"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="0" y1=".3" x2=".91" y2=".63">
+      <stop stop-color="#1840a9"/><stop offset=".53" stop-color="#2475de"/><stop offset="1" stop-color="#21cfda"/>
+    </linearGradient>
+    <linearGradient id="body" x2=".98" y2=".35">
+      <stop stop-color="#143284"/><stop offset=".47" stop-color="#2247b3"/><stop offset="1" stop-color="#139bef"/>
+    </linearGradient>
+    <linearGradient id="light" x1=".2" y1="1" x2=".77" y2="0">
+      <stop stop-color="#5faefa"/><stop offset="1" stop-color="#88fff1"/>
+    </linearGradient>
+    <linearGradient id="trail">
+      <stop stop-color="#5cb8f3" stop-opacity="0"/><stop offset="1" stop-color="#48b2ee"/>
+    </linearGradient>
+    <path id="star" d="M0-13Q1.5-1.5 12 0 1.5 1.5 0 13-1.5 1.5-12 0-1.5-1.5 0-13"/>
+    <style>
+      .type{fill:#202f4a}
+      .cut{stroke:#cbd9e8}
+      @media(prefers-color-scheme:dark){.type{fill:#e8f2ff}.cut{stroke:#364f71}}
+    </style>
+  </defs>
+  <!-- A swift passing through the gate -->
+  <ellipse cx="216" cy="211" rx="107" ry="8" fill="#55a6dc" opacity=".14"/>
+  <path fill="url(#edge)" d="M142 199V99c0-46 32-81 77-81 48 0 85 32 85 79v105l-17 8-36-8V100c0-25-16-44-40-44s-42 18-42 44v105z"/>
+  <path fill="url(#frame)" d="M131 210V97a78 78 0 0 1 156 0v113h-24V97a54 54 0 0 0-108 0v113z"/>
+  <path fill="url(#sky)" d="M155 210V97a54 54 0 0 1 108 0v113z"/>
+  <path fill="#fff" opacity=".42" d="M156 184 263 91v17l-107 91zm26 26 81-70v24l-54 46z"/>
+  <path fill="#123e9d" d="M155 210v-113a54 54 0 0 1 80-47c-38-12-66 14-66 50v102z" opacity=".85"/>
+  <path d="M135 207V96a74 74 0 0 1 148 0v111" stroke="#d4f5ff" opacity=".82" stroke-width="3" fill="none"/>
+  <path d="M13 202Q92 204 175 146L156 166Q94 205 13 202M46 222Q120 219 173 183Q132 221 46 222" fill="url(#trail)"/>
+  <path d="M83 133 16 107l91-1 28 17-38 30-79 20z" fill="url(#body)"/>
+  <path d="m16 107 91-1 28 17z" fill="#65c8f0"/>
+  <path d="m18 173 72-39 36-5z" fill="#237ce0"/>
+  <path d="M90 128 23 35l101 35 55 53-51 18z" fill="url(#wing)"/>
+  <path d="m23 35 101 35 55 53z" fill="url(#light)"/>
+  <path d="m23 35 117 77-50 16z" fill="#16449f" opacity=".5"/>
+  <path d="m55 152 86-46 52-24 40 8-69 45z" fill="url(#body)"/>
+  <path d="m55 152 86-46 52-24 40 8-79 22z" fill="url(#light)"/>
+  <path d="m193 82 40 8-27 6z" fill="#187ccd"/>
+  <path d="M157 110 105 185 48 201l57-56z" fill="url(#wing)"/>
+  <path d="m157 110-52 75-57 16z" fill="url(#body)"/>
+  <path d="m157 110-52 35-57 56z" fill="#68cbfa" opacity=".8"/>
+  <circle cx="189" cy="94" r="3.7" fill="#123685"/>
+  <use href="#star" x="112" y="32" fill="#32bfdc"/>
+  <use href="#star" x="309" y="42" fill="#53aef6" transform="translate(96 9) scale(.72)"/>
+  <use href="#star" x="231" y="151" fill="#fff"/>
+  <path class="cut" stroke-width="3" d="M350 55v128"/>
+  <g class="type" transform="translate(391 68)" fill-rule="evenodd">
+    <path d="M0 2h20v79h43v18H0z"/>
+    <path id="a" transform="translate(68)" d="M56 27h19v72H56v-8Q48 101 34 101C14 101 0 85 0 63S14 25 34 25q14 0 22 10zm-18 16c-11 0-19 8-19 20s8 20 19 20 19-8 19-20-8-20-19-20z"/>
+    <path transform="translate(157)" d="M0 0h19v35q8-10 22-10c20 0 34 16 34 38s-14 38-34 38q-14 0-22-10v8H0zm37 43c-11 0-19 8-19 20s8 20 19 20 19-8 19-20-8-20-19-20z"/>
+    <path transform="translate(240)" d="M96 47v8c0 27-18 46-46 46C21 101 0 80 0 51S22 0 51 0q26 0 41 20L77 32Q67 19 51 19c-18 0-31 13-31 32s13 32 31 32c14 0 23-7 25-19H50V47z"/>
+    <use href="#a" x="276"/>
+    <path transform="translate(428)" d="M11 10 30 5v22h18v18H30v27q0 11 11 11l7-1v17q-6 2-13 2-24 0-24-26V45H0V27h11z"/>
+    <path transform="translate(483)" d="M72 69H19q2 16 20 16 11 0 18-9l13 10q-11 15-32 15C15 101 0 85 0 63s16-38 37-38c22 0 36 16 36 38zM19 56h35Q52 41 37 41T19 56z"/>
+  </g>
+</svg>

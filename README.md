@@ -1,91 +1,111 @@
-![LabGate · 从注册入口 labjoin 到个人账号 nova26](docs/images/labgate.svg)
+<div align="center">
 
-<p align="center">
-  <a href="README.en.md"><strong>English</strong></a> ·
-  <a href="#成员注册">成员注册</a> ·
-  <a href="#本地演示">本地演示</a> ·
-  <a href="#管理员部署">管理员部署</a> ·
-  <a href="SECURITY.md">安全说明</a>
+<img src="docs/images/wordmark.svg" alt="LabGate" width="75%">
+
+<p>
+  <strong>共用一台 GPU 工作站，每个人都有自己的账号。</strong><br>
+  <em>Self-service SSH accounts for shared GPU workstations</em>
 </p>
 
-<p align="center">
-  <strong><a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz">下载 Linux x64 免编译部署包</a></strong> ·
-  <strong><a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip">下载 Windows x64 免编译部署包</a></strong> ·
-  <a href="https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2">预发布版 v0.1.0-preview.2</a>
+<p>
+  <a href="https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2"><img src="docs/images/badges/version.svg" alt="Release v0.1.0-preview.2"></a>
+  <a href="go.mod"><img src="docs/images/badges/toolchain.svg" alt="Go 1.26+"></a>
+  <a href="LICENSE"><img src="docs/images/badges/license.svg" alt="MIT License"></a>
 </p>
 
-# 通过 SSH 自助注册 Linux 和 Windows 本地账号
-
-**实验室共用一台 GPU 工作站，每个人用自己的账号。** LabGate 在现有的 OpenSSH 端口提供注册入口 `labjoin`。这个账号只打开注册表单，注册成功后显示个人登录命令并断开连接。
-
-新成员在自己的 SSH 客户端里选择用户名并设置密码。管理员无需逐个创建账号，也无需分发初始密码。
-
-<p align="center">
-  <a href="docs/REVIEW.md" title="开发预览版与验证范围"><img src="docs/images/badges/preview.svg" width="87" height="26" alt="Preview"></a>
-  <a href="docs/LINUX.md" title="Ubuntu 24.04 LTS"><img src="docs/images/badges/linux.svg" width="94" height="26" alt="Linux x64"></a>
-  <a href="docs/WINDOWS.md" title="Windows x64 部署指南"><img src="docs/images/badges/windows.svg" width="107" height="26" alt="Windows x64"></a>
-  <a href="go.mod" title="Go 1.26+ 模块依赖"><img src="docs/images/badges/go.svg" width="78" height="26" alt="Go 1.26+"></a>
-  <a href="LICENSE" title="MIT 许可证"><img src="docs/images/badges/mit.svg" width="61" height="26" alt="MIT"></a>
+<p>
+  <a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz" title="下载 Ubuntu 24.04 LTS x64 部署包"><img src="docs/images/badges/get-linux.svg" alt="下载 Linux x64"></a>
+  <a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip" title="下载 Windows x64 部署包"><img src="docs/images/badges/get-windows.svg" alt="下载 Windows x64"></a>
 </p>
 
+**简体中文** · [English](README.en.md)　|　[成员注册](#成员注册) · [管理员部署](#管理员部署)
+
+</div>
+
+## ⚡ 项目简介
+
+**LabGate** 让实验室成员通过 SSH 自助注册 Linux 或 Windows 本地账号。管理员在共享算力工作站上部署一次，新成员就能在终端里选用户名、设密码，随后用自己的账号登录。
+
+注册和登录共用现有的 OpenSSH 端口。公共账号 `labjoin` 只打开注册表单，注册完成后自动断开。
+
 <p align="center">
+  <a name="本地演示"></a>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/signup.png">
-    <img src="docs/images/registration.gif" width="632" alt="LabGate 本地演示。输入虚构姓名和用户名 nova26，两次输入的密码均隐藏。最后显示示例命令 ssh nova26@192.0.2.10，未创建真实账号。">
+    <img src="docs/images/registration.gif" width="600" alt="注册演示。输入姓名、用户名 nova26 和两次隐藏的密码，最后显示个人 SSH 登录命令。">
   </picture>
   <br>
-  <sub>本地演示，使用虚构信息 · <a href="docs/images/signup.png">静态截图</a> · <a href="docs/images/retry.png">密码重试</a> · <a href="internal/labgate/demo.go">演示源码</a></sub>
+  <sub>本地演示，未创建真实账号　·　<a href="docs/images/signup.png">静态截图</a>　·　<a href="docs/images/retry.png">密码重试</a></sub>
 </p>
 
-## <picture><img src="docs/images/icons/register.svg" width="34" height="26" align="absmiddle" alt=""></picture>成员注册
+<details>
+<summary><strong>在自己的电脑上试用注册表单</strong></summary>
 
-如果工作站已启用 LabGate，直接在 Windows、macOS 或 Linux 终端操作，无需下载源码。请把 `192.0.2.10` 换成工作站地址，首次连接时向管理员核对 SSH 主机指纹。
+下载页面顶部对应平台的预编译包，按[发布页](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2)核对 SHA-256 并完整解压。演示无需管理员权限或 SSH 服务。请只输入虚构信息。
 
-**1. 用组内口令进入注册表单**
+- **Linux x64**　在解压目录运行 `./bin/labgate-demo`。
+- **Windows x64**　双击 `bin\LabGate-Demo.exe`，演示结束后按回车退出。
+
+[查看演示源码](internal/labgate/demo.go)
+
+</details>
+
+## <a name="成员注册"></a>🔑 成员注册
+
+如果工作站已经部署了 LabGate，**成员无需下载任何文件**。在自己的终端操作，把示例中的 `192.0.2.10` 换成管理员提供的工作站地址。
+
+**1. 打开注册表单**
 
 ```sh
 ssh labjoin@192.0.2.10
 ```
 
-SSH 提示输入密码时，填写管理员提供的**组内口令**。进入表单后，填写姓名和用户名，再输入两次**个人密码**。个人密码至少 6 个字符，输入时隐藏。请保留交互终端，命令中不要加 `-T`。
+首次连接时向管理员核对主机指纹。SSH 提示输入密码时填写**组内口令**。进入表单后填写姓名、用户名，再输入两次**个人密码**。密码输入时不显示字符。
 
-**2. 用个人账号登录**
+**2. 登录个人账号**
 
-看到「注册成功」后，回到本机终端，执行表单给出的命令。如果用户名是 `nova26`，以后只需运行这条命令。
+注册成功后，复制终端给出的命令。例如，用户名为 `nova26` 的成员以后这样登录。
 
 ```sh
 ssh nova26@192.0.2.10
 ```
 
-输入刚设置的个人密码。登录后可运行 `whoami` 核对身份。
+输入刚设置的个人密码。登录后可以用 `whoami` 核对身份。
 
 <details>
-<summary><strong>用户名和密码有什么要求？连接中断怎么办？</strong></summary>
+<summary><strong>用户名、密码和常见连接问题</strong></summary>
 
-| 情况 | 说明 |
+| 项目 | 说明 |
 | --- | --- |
-| 填写姓名 | 2 至 40 个字符，例如李小明 |
-| 选择用户名 | 2 至 20 位小写英文字母或数字，以字母开头 |
-| 设置个人密码 | 至少 6 个字符，两次输入须一致。主机密码策略可能更严格 |
-| 提交后断开 | 注册成功会自动断开。若没看到结果，先用个人账号试登录，避免重复注册 |
-| `Permission denied (publickey)` | 核对入口名、工作站地址和允许访问的网络，请管理员检查该账号的密码认证配置 |
+| 姓名 | 2 至 40 个字符，例如李小明 |
+| 用户名 | 2 至 20 位小写英文字母或数字，以字母开头 |
+| 个人密码 | 至少 6 个字符，两次输入须一致。主机策略可能更严格 |
+| 提示需要交互终端 | 去掉 `-T` 再连接，保留交互终端以隐藏密码输入 |
+| 提交后断开 | 注册完成会自动断开。若没看到结果，先尝试用个人账号登录 |
+| `Permission denied (publickey)` | 核对入口名、地址和允许访问的网络，请管理员检查密码认证配置 |
 
-更多问题见[使用指南与故障排查](docs/USAGE.md)。
+更多问题见[成员使用指南](docs/USAGE.md)。
 
 </details>
 
-## <picture><img src="docs/images/icons/demo.svg" width="34" height="26" align="absmiddle" alt=""></picture>本地演示
+## <a name="管理员部署"></a>🚀 管理员部署
 
-**Linux x64** · [下载 Linux 部署包](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz)，完整解压后进入目录，运行 `./bin/labgate-demo`。无需 sudo。请使用虚构信息，演示不会创建账号。
+两个平台都提供免编译包，部署无需安装 Go 或 Git。选择工作站对应的系统。
 
-**Windows x64** · [下载 Windows x64 部署包](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip)，完整解压后双击 `bin\LabGate-Demo.exe`。演示无需管理员权限、Go 或 SSH 服务。请只输入虚构信息，演示不会创建账号。按回车退出。
-
-## <picture><img src="docs/images/icons/deploy.svg" width="34" height="26" align="absmiddle" alt=""></picture>管理员部署
+| 工作站 | 下载 | 部署与回退 |
+| --- | --- | --- |
+| Ubuntu 24.04 LTS x64 | [Linux · tar.gz](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz) | [Linux 指南](docs/LINUX.md) |
+| Windows x64 | [Windows · ZIP](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip) | [Windows 指南](docs/WINDOWS.md) |
 
 > [!IMPORTANT]
-> **v0.1.0-preview.2 为未签名的预发布版。** Linux 已在隔离文件系统验证开户。两端仍需在全新主机上验证完整登录与回退。请先在隔离虚拟机中测试，保留快照和本地管理员控制台。[验证范围](docs/REVIEW.md)
+> [v0.1.0-preview.2](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2) 是未签名的预发布版。完整登录和回退仍需在全新主机验证。请先在隔离虚拟机测试，保留快照和本地管理员控制台。[验证范围](docs/REVIEW.md)
 
-### Linux x64 · Ubuntu 24.04 LTS
+1. **校验并解压**　对照 [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt) 核对部署包，完整解压后打开 `START-HERE.txt`。
+2. **预览并预装**　填入工作站地址和允许的客户端网段。确认规则再预装，注册入口保持禁用。
+3. **验证后开放**　备份并合并 SSH 配置，检查管理员登录和注册权限，再用测试账号走完注册与登录流程。
+
+<details>
+<summary><strong>Linux x64 · Ubuntu 24.04 LTS 部署命令</strong></summary>
 
 #### 1. 下载并检查部署包
 
@@ -118,7 +138,10 @@ sudo bash deploy/linux/stage.sh "$server" "$network"
 
 按 [Linux 部署指南](docs/LINUX.md) 备份配置，将 `/etc/labgate/sshd.fragment` 合并到主配置末尾。先验证允许与拒绝的连接、管理员登录和系统服务，再设置组内口令，在隔离网络启用 `labjoin`。用测试账号验证注册及个人登录。
 
-### Windows x64
+</details>
+
+<details>
+<summary><strong>Windows x64 · PowerShell 5.1 部署命令</strong></summary>
 
 #### 1. 下载并检查部署包
 
@@ -157,37 +180,38 @@ $network = '192.168.33.20/32'
 
 用测试客户端按[成员注册](#成员注册)完成一次注册和个人登录，核实公共入口只能填写表单。验收通过后，再向成员提供真实地址、主机指纹和单独传递的组内口令。
 
-### 开放注册前
+</details>
 
-- **访问范围。** 组内口令应至少 20 个字符，Linux 由管理员核对长度，可重复使用。姓名由成员自填，无法保证一人一号。仅向可信网段开放，成员离组时轮换口令。
-- **权限检查。** 验证 `labjoin` 只能打开表单，个人账号能正常登录。SSH 规则只约束 SSH 会话。请另行核查 SMB、共享目录和其他接受本地账号的服务。
-- **注册限额。** 每次注册限时 4 分钟，每个服务实例在任意连续 60 分钟内最多成功创建 6 个账号。重启服务会清空计数。
+## <a name="工作原理"></a>🛡️ 权限与限制
 
-## <picture><img src="docs/images/icons/architecture.svg" width="34" height="26" align="absmiddle" alt=""></picture>工作原理
+- **公共入口**　`labjoin` 只用于注册。组内口令应至少 20 个字符，Linux 由管理员核对长度。请仅向可信网段开放，成员离组时更换口令。
+- **个人账号**　新账号加入 `labmembers`，按主机权限访问文件。管理员还需检查共享目录、SMB 和其他接受本机账号的服务。GPU 分配、任务排队和资源隔离需另行配置。
+- **注册限额**　每次注册限时 4 分钟。每个服务实例在连续 60 分钟内最多成功开户 6 次，服务重启后重新计数。姓名由本人填写，组内口令无法保证一人一号。
 
-LabGate 负责实验室算力共享中的账号注册。课题组成员以各自的系统账号运行程序，文件访问由主机权限控制。GPU 分配、作业排队和资源隔离需另行配置。
+<details>
+<summary><strong>查看注册流程和权限边界</strong></summary>
 
-| 组件 | 权限与职责 |
-| --- | --- |
-| [Linux 入口](internal/labgate/run_linux.go) | OpenSSH 强制进入表单，专用登录程序再次检查来源和目标地址。 |
-| [Linux 服务](internal/labgate/service_linux.go) | 双方通过 Unix 套接字核对对端身份。[开户程序](internal/labgate/accounts_linux.go)先创建过期用户，核对用户组并设置密码后再启用。 |
-| [Windows 入口](deploy/gate.rules) | `labjoin` 是普通账号。`ForceCommand` 只允许启动注册表单，入口规则禁用 SFTP 和端口转发。 |
-| [终端表单](internal/labgate/form.go) | 只提交姓名、用户名和密码。成员无法指定用户组或权限级别。 |
-| [Windows 通信](internal/labgate/service_windows.go) | 命名管道限制请求方，表单通过 TLS 1.3 验证[服务实例身份](internal/labgate/identity.go)。 |
-| [Windows 开户](internal/labgate/accounts_windows.go) | `LabGateEnroll` 以 `LocalSystem` 运行。新账号加入本地 Users 组和 `labmembers` 后才启用。 |
+[终端表单](internal/labgate/form.go)只提交姓名、用户名和密码。成员无法指定用户组或权限级别。
 
-## <picture><img src="docs/images/icons/contribute.svg" width="34" height="26" align="absmiddle" alt=""></picture>参与开发
+| 平台 | 入口与本机通信 | 账号创建 |
+| --- | --- | --- |
+| Linux | [专用登录程序](internal/labgate/run_linux.go)检查连接地址，[Unix 套接字](internal/labgate/service_linux.go)核对双方身份 | [开户程序](internal/labgate/accounts_linux.go)先创建过期用户，核对组并设置密码后才启用 |
+| Windows | [入口规则](deploy/gate.rules)强制打开表单，[命名管道](internal/labgate/service_windows.go)限制调用方，TLS 1.3 验证[服务身份](internal/labgate/identity.go) | [开户服务](internal/labgate/accounts_windows.go)以 LocalSystem 运行，将禁用账号加入 Users 和 labmembers 后才启用 |
 
-[程序入口](main.go) · [核心源码与测试](internal/labgate) · [部署脚本](deploy)
+</details>
 
-欢迎通过 [Issues](https://github.com/Xplore-LAB/LabGate/issues) 提交可复现的问题。请附上相关版本、复现步骤与脱敏输出。涉及安全问题时，请按[安全说明](SECURITY.md)私下报告。
+## <a name="参与开发"></a>🛠️ 参与开发
+
+[程序入口](main.go) · [核心源码与测试](internal/labgate) · [部署脚本](deploy) · [提交问题](https://github.com/Xplore-LAB/LabGate/issues)
+
+欢迎附上版本、复现步骤和脱敏输出。涉及安全问题时，请按[安全说明](SECURITY.md)私下报告。
 
 <details>
 <summary><strong>从源码运行、构建和测试（仅开发者需要 Go）</strong></summary>
 
 在 Linux 或 Windows x64 上安装 Git 和 Go 1.26 或更高版本。以下命令仅用于源码开发。
 
-```powershell
+```sh
 git clone https://github.com/Xplore-LAB/LabGate.git
 cd LabGate
 go mod download

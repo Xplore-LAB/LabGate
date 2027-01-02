@@ -1,45 +1,58 @@
-![LabGate · Register through labjoin and sign in as nova26](docs/images/labgate.svg)
+<div align="center">
 
-<p align="center">
-  <a href="README.md"><strong>简体中文</strong></a> ·
-  <a href="#registration">Register</a> ·
-  <a href="#local-demo">Demo</a> ·
-  <a href="#deployment">Deploy</a> ·
-  <a href="SECURITY.md">Security</a>
+<img src="docs/images/wordmark.svg" alt="LabGate" width="75%">
+
+<p>
+  <strong>One shared GPU workstation. A personal account for every lab member.</strong><br>
+  <em>Self-service SSH registration for Linux and Windows</em>
 </p>
 
-<p align="center">
-  <strong><a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz">Download Linux x64</a></strong> ·
-  <strong><a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip">Download the Windows x64 package</a></strong> ·
-  <a href="https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2">Prerelease v0.1.0-preview.2</a>
+<p>
+  <a href="https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2"><img src="docs/images/badges/version.svg" alt="Release v0.1.0-preview.2"></a>
+  <a href="go.mod"><img src="docs/images/badges/toolchain.svg" alt="Go 1.26+"></a>
+  <a href="LICENSE"><img src="docs/images/badges/license.svg" alt="MIT License"></a>
 </p>
 
-# Linux and Windows account registration over SSH
-
-**LabGate lets researchers share a GPU workstation while keeping individual Linux or Windows accounts.** The `labjoin` account opens a registration form over SSH. Members choose a username and password, receive their personal login command and reconnect under their own name.
-
-Registration and sign-in use the same OpenSSH port. Administrators no longer need to create accounts by hand or distribute temporary passwords.
-
-<p align="center">
-  <a href="docs/REVIEW.md" title="Developer preview and test coverage"><img src="docs/images/badges/preview.svg" width="87" height="26" alt="Preview"></a>
-  <a href="docs/LINUX.en.md" title="Ubuntu 24.04 LTS"><img src="docs/images/badges/linux.svg" width="94" height="26" alt="Linux x64"></a>
-  <a href="docs/WINDOWS.en.md" title="Windows x64 deployment guide"><img src="docs/images/badges/windows.svg" width="107" height="26" alt="Windows x64"></a>
-  <a href="go.mod" title="Go 1.26+ module requirements"><img src="docs/images/badges/go.svg" width="78" height="26" alt="Go 1.26+"></a>
-  <a href="LICENSE" title="MIT License"><img src="docs/images/badges/mit.svg" width="61" height="26" alt="MIT"></a>
+<p>
+  <a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz" title="Download for Ubuntu 24.04 LTS x64"><img src="docs/images/badges/get-linux.svg" alt="Download Linux x64"></a>
+  <a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip" title="Download for Windows x64"><img src="docs/images/badges/get-windows.svg" alt="Download Windows x64"></a>
 </p>
 
+[简体中文](README.md) · **English**　|　[Register](#registration) · [Deploy](#deployment)
+
+</div>
+
+## ⚡ Overview
+
+**LabGate** lets lab members create their own local accounts on a shared Linux or Windows workstation over SSH. An administrator sets it up once. New members choose a username and a password in their terminal, then sign in under their own name.
+
+Registration and sign-in share the existing OpenSSH port. The `labjoin` account opens only the registration form and disconnects when registration is complete.
+
 <p align="center">
+  <a name="local-demo"></a>
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/signup.png">
-    <img src="docs/images/registration.gif" width="632" alt="The local demo takes a fictional name and username, hides both password entries and prints ssh nova26@192.0.2.10 without creating an account.">
+    <img src="docs/images/registration.gif" width="600" alt="A member enters a name, chooses nova26, confirms a hidden password and sees the personal SSH command.">
   </picture>
   <br>
-  <sub>Local demo with fictional data · <a href="docs/images/signup.png">Still image</a> · <a href="docs/images/retry.png">Password retry</a> · <a href="internal/labgate/demo.go">Demo source</a></sub>
+  <sub>Local demo · No account created · <a href="docs/images/signup.png">Still image</a> · <a href="docs/images/retry.png">Password retry</a></sub>
 </p>
 
-## <picture><img src="docs/images/icons/register.svg" width="34" height="26" align="absmiddle" alt=""></picture>Registration
+<details>
+<summary><strong>Try the form on your own computer</strong></summary>
 
-If your lab already runs LabGate, open a terminal on Windows, macOS or Linux. You can register without downloading the project. Replace `192.0.2.10` with your workstation address. Verify the SSH host key fingerprint with your administrator before accepting it.
+Download the package for your platform above, check the SHA-256 digest on the [release page](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2) and extract the archive. The demo needs no administrator privileges or SSH server. Use fictional information only.
+
+- **Linux x64** — Run `./bin/labgate-demo` from the extracted directory.
+- **Windows x64** — Double-click `bin\LabGate-Demo.exe` and press Enter to exit.
+
+[View demo source](internal/labgate/demo.go)
+
+</details>
+
+## <a name="registration"></a>🔑 Registration
+
+If your lab already runs LabGate, **you don't need to download anything**. Open a terminal and replace `192.0.2.10` with the workstation address from your administrator.
 
 **1. Open the registration form**
 
@@ -47,45 +60,52 @@ If your lab already runs LabGate, open a terminal on Windows, macOS or Linux. Yo
 ssh labjoin@192.0.2.10
 ```
 
-Enter the **shared password** supplied by your administrator. The Chinese form asks for your name (真实姓名), username (用户名), personal password (个人密码) and confirmation (确认密码). Use at least 6 characters. Password input is hidden. Leave out `-T` to keep the interactive terminal enabled.
+Verify the host fingerprint with your administrator on first connection. Enter the **shared enrollment password** at the SSH prompt. In the form, enter your name and username, then type your **personal password** twice. Both entries are hidden.
 
-**2. Sign in with your personal account**
+**2. Sign in to your account**
 
-After `注册成功` (registration successful), the session closes. Run the command printed by the form in your own terminal. If you chose `nova26`, use this command for all future logins.
+Copy the command the form displays. For example, a member who chose `nova26` signs in with the following command.
 
 ```sh
 ssh nova26@192.0.2.10
 ```
 
-Enter the **personal password** you just set. Run `whoami` to verify your identity.
+Enter your personal password. Run `whoami` to check your identity.
 
 <details>
-<summary><strong>Form requirements, interrupted connections and authentication errors</strong></summary>
+<summary><strong>Usernames, passwords and connection issues</strong></summary>
 
 | Field or symptom | What to do |
 | --- | --- |
-| Name | Enter your name using 2–40 characters. |
+| Name | Enter 2–40 characters. |
 | Username | Use 2–20 lowercase ASCII letters or digits, starting with a letter. |
-| Personal password | Enter at least 6 characters and repeat the same password. Your host may enforce a stricter policy. |
-| Disconnected after submission | A successful registration closes the connection. If you missed the result, try signing in before registering again. |
-| `Permission denied (publickey)` | Check the registration account, host address and permitted network. Ask the administrator to check password authentication for that account. |
+| Personal password | Enter at least 6 characters twice. The host may require more. |
+| Interactive terminal required | Omit `-T` so the form can hide password input. |
+| Disconnected after submission | The session closes after registration. If you missed the result, try signing in before registering again. |
+| `Permission denied (publickey)` | Check the account, address and permitted network. Ask the administrator to verify password authentication. |
 
-See the [troubleshooting guide (中文)](docs/USAGE.md) for more examples.
+[Member guide in Chinese](docs/USAGE.md)
 
 </details>
 
-## <picture><img src="docs/images/icons/demo.svg" width="34" height="26" align="absmiddle" alt=""></picture>Local demo
+## <a name="deployment"></a>🚀 Deployment
 
-**Linux x64** · [Download the Linux archive](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz), extract it and run `./bin/labgate-demo` from its directory. Use fictional data. The demo requires no sudo and creates no accounts.
+Choose the package for the workstation. Both include prebuilt binaries and require neither Git nor Go.
 
-**Windows x64** · [Download the Windows x64 package](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip), extract it and double-click `bin\LabGate-Demo.exe`. The demo runs without administrator privileges, Go or an SSH server. Use fictional data. It creates no accounts. Press Enter to exit.
-
-## <picture><img src="docs/images/icons/deploy.svg" width="34" height="26" align="absmiddle" alt=""></picture>Deployment
+| Workstation | Download | Setup and rollback |
+| --- | --- | --- |
+| Ubuntu 24.04 LTS x64 | [Linux · tar.gz](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz) | [Linux guide](docs/LINUX.en.md) |
+| Windows x64 | [Windows · ZIP](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip) | [Windows guide](docs/WINDOWS.en.md) |
 
 > [!IMPORTANT]
-> **v0.1.0-preview.2 is an unsigned prerelease.** Start with a VM snapshot and a local administrator console. Linux account creation was tested in an isolated filesystem. Live SSH sign-in and rollback on clean hosts still need verification. [Test coverage (中文)](docs/REVIEW.md)
+> [v0.1.0-preview.2](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2) is an unsigned prerelease. End-to-end sign-in and rollback still need clean-host validation. Test in an isolated VM with a snapshot and local administrator access. [Test coverage in Chinese](docs/REVIEW.md)
 
-### Linux x64 · Ubuntu 24.04 LTS
+1. **Verify and extract.** Check the archive against [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt), extract it and open `START-HERE.txt`.
+2. **Preview and stage.** Set the server address and trusted client subnet. Review the rules before staging. Registration stays disabled.
+3. **Validate and activate.** Back up and merge SSH rules, confirm administrator access and gate restrictions, then test registration and personal sign-in.
+
+<details>
+<summary><strong>Linux x64 · Ubuntu 24.04 LTS · Bash commands</strong></summary>
 
 #### 1. Download and check the package
 
@@ -118,7 +138,10 @@ sudo bash deploy/linux/stage.sh "$server" "$network"
 
 Follow the [Linux deployment guide](docs/LINUX.en.md) to back up the active configuration and merge `/etc/labgate/sshd.fragment` at the end. Check allowed and blocked connections, administrator access and the service. Set the enrollment password, activate `labjoin` in isolation and test registration and personal sign-in.
 
-### Windows x64
+</details>
+
+<details>
+<summary><strong>Windows x64 · PowerShell 5.1 commands</strong></summary>
 
 #### 1. Download and check the package
 
@@ -157,37 +180,38 @@ Back up the active `sshd_config`. Follow the [activation and rollback procedure]
 
 Use the test client to [register and sign in](#registration). Confirm that the shared account opens only the form. Once verified, give members the address and host fingerprint and share the enrollment password separately.
 
-### Before opening registration
+</details>
 
-- **Access.** Use at least 20 characters for the shared password. Linux administrators check this length manually. It is reusable, names are self-reported and a person can register multiple accounts. Restrict access to trusted networks and rotate the password when members leave.
-- **Permissions.** Confirm that `labjoin` opens only the form and that a personal account can sign in. SSH rules apply only to SSH sessions. Review SMB, shared folders and other services that accept local credentials.
-- **Capacity.** Sessions last up to four minutes. Each service instance allows six successful registrations per rolling hour. Restarting the service resets the counter.
+## <a name="how-it-works"></a>🛡️ Access and limits
 
-## <picture><img src="docs/images/icons/architecture.svg" width="34" height="26" align="absmiddle" alt=""></picture>How it works
+- **Shared entry.** Restrict `labjoin` to trusted networks. Choose a separate enrollment password of at least 20 characters. Linux administrators check its length manually. Rotate it when members leave.
+- **Personal accounts.** New users join `labmembers`. Host permissions govern file access. Review shared directories, SMB and other services accepting local credentials. GPU allocation, job scheduling and resource isolation require separate configuration.
+- **Registration limits.** Each session lasts up to four minutes. A service instance allows six successful registrations per rolling hour. Restarting resets the counter. Names are self-reported and the shared password does not enforce one account per person.
 
-LabGate handles local account provisioning for research labs. Each member runs programs under their own identity. The host controls file access. GPU allocation, job scheduling and resource isolation require separate tools or policies.
+<details>
+<summary><strong>How the gate and the privileged service work</strong></summary>
 
-| Component | Responsibility |
-| --- | --- |
-| [Linux entry](internal/labgate/run_linux.go) | OpenSSH forces the dedicated login shell into the form. The client checks the SSH source and destination. |
-| [Linux broker](internal/labgate/service_linux.go) | Both ends check Unix socket peer credentials. The [local account provider](internal/labgate/accounts_linux.go) creates an expired user and verifies group membership before activation. |
-| [Windows entry](deploy/gate.rules) | `labjoin` is a standard account. `ForceCommand` starts only the form. The rules block SFTP and forwarding. |
-| [Terminal form](internal/labgate/form.go) | Sends only a name, a username and a password. Members cannot choose groups or privilege levels. |
-| [Windows transport](internal/labgate/service_windows.go) | A Windows named pipe restricts callers. The form verifies the [service instance](internal/labgate/identity.go) using TLS 1.3. |
-| [Windows accounts](internal/labgate/accounts_windows.go) | `LabGateEnroll` runs as `LocalSystem`. It creates a disabled standard account, adds it to the local Users group and `labmembers`, then enables it. |
+The [terminal form](internal/labgate/form.go) sends only a name, username and password. Members cannot choose privileges or groups.
 
-## <picture><img src="docs/images/icons/contribute.svg" width="34" height="26" align="absmiddle" alt=""></picture>Contributing
+| Platform | Gate and local transport | Provisioning |
+| --- | --- | --- |
+| Linux | The [login shell](internal/labgate/run_linux.go) checks connection addresses. Both ends check [Unix socket](internal/labgate/service_linux.go) peer credentials. | The [account provider](internal/labgate/accounts_linux.go) creates an expired account and checks its groups before setting the password and activating it. |
+| Windows | [SSH rules](deploy/gate.rules) force the form. A [named pipe](internal/labgate/service_windows.go) restricts callers. TLS 1.3 verifies the [service identity](internal/labgate/identity.go). | The [LocalSystem service](internal/labgate/accounts_windows.go) adds the disabled account to Users and labmembers before activation. |
 
-[Entry point](main.go) · [Source and tests](internal/labgate) · [Deployment scripts](deploy)
+</details>
 
-Open an [issue](https://github.com/Xplore-LAB/LabGate/issues) with relevant versions, minimal steps to reproduce the problem and redacted output. For security concerns, follow the [private reporting instructions (中文)](SECURITY.md).
+## <a name="contributing"></a>🛠️ Contributing
+
+[Entry point](main.go) · [Source and tests](internal/labgate) · [Deployment scripts](deploy) · [Report an issue](https://github.com/Xplore-LAB/LabGate/issues)
+
+Include the version, minimal steps to reproduce and redacted output. Report security concerns privately using the [security guide in Chinese](SECURITY.md).
 
 <details>
 <summary><strong>Run, build and test from source (Go required for development only)</strong></summary>
 
 For development on Linux or Windows x64, install Git and Go 1.26 or later.
 
-```powershell
+```sh
 git clone https://github.com/Xplore-LAB/LabGate.git
 cd LabGate
 go mod download

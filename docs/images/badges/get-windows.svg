@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="146" height="34" viewBox="0 0 146 34" role="img" aria-label="Download Windows x64">
+  <rect width="146" height="34" rx="6" fill="#205fc0"/>
+  <path d="M112 0h28q6 0 6 6v22q0 6-6 6h-28z" fill="#072f5b" opacity=".24"/>
+  <g stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
+    <path fill="white" stroke="none" transform="translate(-1 0)" d="M10 10.8 16.6 10v6.3H10zm8-1L26 8.6v7.7h-8zM10 17.7h6.6V24l-6.6-.9zm8 0h8v7.7l-8-1.2z"/>
+    <path d="M129 10v10m-4.5-4.5L129 20l4.5-4.5M122.5 21v3h13v-3"/>
+  </g>
+  <text textLength="71" lengthAdjust="spacingAndGlyphs" x="68" y="21.4" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" font-weight="bold" font-size="12.3" fill="white">Windows x64</text>
+</svg>
