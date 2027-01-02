@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="149" height="21" viewBox="0 0 149 21" role="img" aria-label="release v0.1.0-preview.2">
-  <path fill="#354156" d="M0 0h149v21H0z"/><path fill="#2066bc" d="M66 0H149v21H66z"/>
-  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><path d="M6 5h6l6 6-5 5-7-6z"/><circle cx="9.5" cy="8.2" r=".65"/></g>
-  <g fill="white" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" font-size="11">
-    <text textLength="35" lengthAdjust="spacingAndGlyphs" x="41.5" y="14.5">release</text><text textLength="74" lengthAdjust="spacingAndGlyphs" x="107.5" y="14.5">v0.1.0-preview.2</text>
-  </g>
-</svg>

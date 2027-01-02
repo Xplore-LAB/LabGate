@@ -2,27 +2,18 @@
 
 <img src="docs/images/wordmark.svg" alt="LabGate" width="75%">
 
-<p>
-  <strong>共用一台 GPU 工作站，每个人都有自己的账号。</strong><br>
-  <em>Self-service SSH accounts for shared GPU workstations</em>
-</p>
+<p>共用一台 GPU 工作站，每个人都有自己的账号。<br>
+<em>Self-service SSH accounts for shared GPU workstations</em></p>
 
-<p>
-  <a href="https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2"><img src="docs/images/badges/version.svg" alt="Release v0.1.0-preview.2"></a>
-  <a href="go.mod"><img src="docs/images/badges/toolchain.svg" alt="Go 1.26+"></a>
-  <a href="LICENSE"><img src="docs/images/badges/license.svg" alt="MIT License"></a>
-</p>
+[![GitHub Stars][badge-stars]](https://github.com/Xplore-LAB/LabGate/stargazers) [![GitHub Watchers][badge-watchers]](https://github.com/Xplore-LAB/LabGate/watchers) [![GitHub Forks][badge-forks]](https://github.com/Xplore-LAB/LabGate/forks) [![Go 1.26+][badge-go]](go.mod) [![MIT License][badge-license]](LICENSE)
 
-<p>
-  <a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz" title="下载 Ubuntu 24.04 LTS x64 部署包"><img src="docs/images/badges/get-linux.svg" alt="下载 Linux x64"></a>
-  <a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip" title="下载 Windows x64 部署包"><img src="docs/images/badges/get-windows.svg" alt="下载 Windows x64"></a>
-</p>
+[![GitHub Release][badge-release]](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2) [![下载 Linux x64][badge-linux]](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz "下载 Linux x64") [![下载 Windows x64][badge-win]](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip "下载 Windows x64")
 
-**简体中文** · [English](README.en.md)　|　[成员注册](#成员注册) · [管理员部署](#管理员部署)
+[English](README.en.md) | [中文文档](README.md) | [成员注册](#成员注册) | [管理员部署](#管理员部署)
 
 </div>
 
-## ⚡ 项目简介
+## ⚡ 项目概述
 
 **LabGate** 让实验室成员通过 SSH 自助注册 Linux 或 Windows 本地账号。管理员在共享算力工作站上部署一次，新成员就能在终端里选用户名、设密码，随后用自己的账号登录。
 
@@ -182,7 +173,7 @@ $network = '192.168.33.20/32'
 
 </details>
 
-## <a name="工作原理"></a>🛡️ 权限与限制
+## <a name="工作原理"></a>🔒 权限与限制
 
 - **公共入口**　`labjoin` 只用于注册。组内口令应至少 20 个字符，Linux 由管理员核对长度。请仅向可信网段开放，成员离组时更换口令。
 - **个人账号**　新账号加入 `labmembers`，按主机权限访问文件。管理员还需检查共享目录、SMB 和其他接受本机账号的服务。GPU 分配、任务排队和资源隔离需另行配置。
@@ -248,3 +239,12 @@ go build -trimpath -buildvcs=false -tags preview -o bin/LabGate-Demo.exe .
 </details>
 
 [MIT 许可证](LICENSE) · [第三方许可](docs/licenses/README.md) · [English — Linux and Windows account provisioning over SSH](README.en.md)
+
+[badge-stars]: https://img.shields.io/github/stars/Xplore-LAB/LabGate?style=flat-square&color=DAA520
+[badge-watchers]: https://img.shields.io/github/watchers/Xplore-LAB/LabGate?style=flat-square
+[badge-forks]: https://img.shields.io/github/forks/Xplore-LAB/LabGate?style=flat-square
+[badge-go]: https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white
+[badge-license]: https://img.shields.io/github/license/Xplore-LAB/LabGate?style=flat-square
+[badge-release]: https://img.shields.io/github/v/release/Xplore-LAB/LabGate?include_prereleases&style=flat-square&logo=github&logoColor=white&label=release
+[badge-linux]: https://img.shields.io/badge/Linux-x64-E95420?style=flat-square&logo=linux&logoColor=white
+[badge-win]: https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuNHYxMS40SDB6TTEyLjYgMEgyNHYxMS40SDEyLjZ6TTAgMTIuNmgxMS40VjI0SDB6bTEyLjYgMEgyNFYyNEgxMi42eiIvPjwvc3ZnPg%3D%3D

@@ -2,23 +2,14 @@
 
 <img src="docs/images/wordmark.svg" alt="LabGate" width="75%">
 
-<p>
-  <strong>One shared GPU workstation. A personal account for every lab member.</strong><br>
-  <em>Self-service SSH registration for Linux and Windows</em>
-</p>
+<p>One shared GPU workstation. A personal account for every lab member.<br>
+<em>Self-service SSH registration for Linux and Windows</em></p>
 
-<p>
-  <a href="https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2"><img src="docs/images/badges/version.svg" alt="Release v0.1.0-preview.2"></a>
-  <a href="go.mod"><img src="docs/images/badges/toolchain.svg" alt="Go 1.26+"></a>
-  <a href="LICENSE"><img src="docs/images/badges/license.svg" alt="MIT License"></a>
-</p>
+[![GitHub Stars][badge-stars]](https://github.com/Xplore-LAB/LabGate/stargazers) [![GitHub Watchers][badge-watchers]](https://github.com/Xplore-LAB/LabGate/watchers) [![GitHub Forks][badge-forks]](https://github.com/Xplore-LAB/LabGate/forks) [![Go 1.26+][badge-go]](go.mod) [![MIT License][badge-license]](LICENSE)
 
-<p>
-  <a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz" title="Download for Ubuntu 24.04 LTS x64"><img src="docs/images/badges/get-linux.svg" alt="Download Linux x64"></a>
-  <a href="https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip" title="Download for Windows x64"><img src="docs/images/badges/get-windows.svg" alt="Download Windows x64"></a>
-</p>
+[![GitHub Release][badge-release]](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2) [![Download Linux x64][badge-linux]](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz "Download Linux x64") [![Download Windows x64][badge-win]](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip "Download Windows x64")
 
-[简体中文](README.md) · **English**　|　[Register](#registration) · [Deploy](#deployment)
+[简体中文](README.md) | [English](README.en.md) | [Register](#registration) | [Deploy](#deployment)
 
 </div>
 
@@ -182,7 +173,7 @@ Use the test client to [register and sign in](#registration). Confirm that the s
 
 </details>
 
-## <a name="how-it-works"></a>🛡️ Access and limits
+## <a name="how-it-works"></a>🔒 Access and limits
 
 - **Shared entry.** Restrict `labjoin` to trusted networks. Choose a separate enrollment password of at least 20 characters. Linux administrators check its length manually. Rotate it when members leave.
 - **Personal accounts.** New users join `labmembers`. Host permissions govern file access. Review shared directories, SMB and other services accepting local credentials. GPU allocation, job scheduling and resource isolation require separate configuration.
@@ -248,3 +239,12 @@ go build -trimpath -buildvcs=false -tags preview -o bin/LabGate-Demo.exe .
 </details>
 
 [MIT License](LICENSE) · [Third-party notices](docs/licenses/README.md) · [简体中文](README.md)
+
+[badge-stars]: https://img.shields.io/github/stars/Xplore-LAB/LabGate?style=flat-square&color=DAA520
+[badge-watchers]: https://img.shields.io/github/watchers/Xplore-LAB/LabGate?style=flat-square
+[badge-forks]: https://img.shields.io/github/forks/Xplore-LAB/LabGate?style=flat-square
+[badge-go]: https://img.shields.io/badge/Go-1.26%2B-00ADD8?style=flat-square&logo=go&logoColor=white
+[badge-license]: https://img.shields.io/github/license/Xplore-LAB/LabGate?style=flat-square
+[badge-release]: https://img.shields.io/github/v/release/Xplore-LAB/LabGate?include_prereleases&style=flat-square&logo=github&logoColor=white&label=release
+[badge-linux]: https://img.shields.io/badge/Linux-x64-E95420?style=flat-square&logo=linux&logoColor=white
+[badge-win]: https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0id2hpdGUiPjxwYXRoIGQ9Ik0wIDBoMTEuNHYxMS40SDB6TTEyLjYgMEgyNHYxMS40SDEyLjZ6TTAgMTIuNmgxMS40VjI0SDB6bTEyLjYgMEgyNFYyNEgxMi42eiIvPjwvc3ZnPg%3D%3D

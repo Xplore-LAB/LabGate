@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="146" height="34" viewBox="0 0 146 34" role="img" aria-label="Download Linux x64">
-  <rect width="146" height="34" rx="6" fill="#087c84"/>
-  <path d="M112 0h28q6 0 6 6v22q0 6-6 6h-28z" fill="#072f5b" opacity=".24"/>
-  <g stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6">
-    <rect x="12" y="10" width="17" height="14" rx="2"/><path d="m15.5 14 3.3 3-3.3 3m6 0h4"/>
-    <path d="M129 10v10m-4.5-4.5L129 20l4.5-4.5M122.5 21v3h13v-3"/>
-  </g>
-  <text textLength="54" lengthAdjust="spacingAndGlyphs" x="68" y="21.4" font-family="Arial,Helvetica,sans-serif" text-anchor="middle" font-weight="bold" font-size="12.3" fill="white">Linux x64</text>
-</svg>
