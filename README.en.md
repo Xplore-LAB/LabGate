@@ -26,13 +26,13 @@ Registration and sign-in share the existing OpenSSH port. The `labjoin` account 
     <img src="docs/images/registration.gif" width="600" alt="A member enters a name, chooses nova26, confirms a hidden password and sees the personal SSH command.">
   </picture>
   <br>
-  <sub>Local demo · No account created · <a href="docs/images/signup.png">Still image</a> · <a href="docs/images/retry.png">Password retry</a></sub>
+  <sub>Local demo · <a href="docs/images/signup.png">Still image</a> · <a href="docs/images/retry.png">Password retry</a></sub>
 </p>
 
 <details>
 <summary><strong>Try the form on your own computer</strong></summary>
 
-Download the package for your platform above, check the SHA-256 digest on the [release page](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2) and extract the archive. The demo needs no administrator privileges or SSH server. Use fictional information only.
+Download the package for your platform above, check the SHA-256 digest on the [release page](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2) and extract the archive. The demo needs no administrator privileges or SSH server.
 
 - **Linux x64** — Run `./bin/labgate-demo` from the extracted directory.
 - **Windows x64** — Double-click `bin\LabGate-Demo.exe` and press Enter to exit.
@@ -81,15 +81,12 @@ Enter your personal password. Run `whoami` to check your identity.
 
 ## <a name="deployment"></a>🚀 Deployment
 
-Choose the package for the workstation. Both include prebuilt binaries and require neither Git nor Go.
+Download the prebuilt package for your workstation. No Go or Git installation is required.
 
-| Workstation | Download | Setup and rollback |
+| Workstation | Download | Setup guide |
 | --- | --- | --- |
 | Ubuntu 24.04 LTS x64 | [Linux · tar.gz](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz) | [Linux guide](docs/LINUX.en.md) |
 | Windows x64 | [Windows · ZIP](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip) | [Windows guide](docs/WINDOWS.en.md) |
-
-> [!IMPORTANT]
-> [v0.1.0-preview.2](https://github.com/Xplore-LAB/LabGate/releases/tag/v0.1.0-preview.2) is an unsigned prerelease. End-to-end sign-in and rollback still need clean-host validation. Test in an isolated VM with a snapshot and local administrator access. [Test coverage in Chinese](docs/REVIEW.md)
 
 1. **Verify and extract.** Check the archive against [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt), extract it and open `START-HERE.txt`.
 2. **Preview and stage.** Set the server address and trusted client subnet. Review the rules before staging. Registration stays disabled.
@@ -100,7 +97,7 @@ Choose the package for the workstation. Both include prebuilt binaries and requi
 
 #### 1. Download and check the package
 
-Save the [Linux x64 archive](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz) and [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt) in a new directory writable only by the administrator. Use a local-account Ubuntu 24.04 x64 host with systemd and OpenSSH Server. No Git or Go installation is required.
+Save the [Linux x64 archive](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-linux-x64.tar.gz) and [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt) in a new directory writable only by the administrator. Use a local-account Ubuntu 24.04 x64 host with systemd and OpenSSH Server.
 
 ```bash
 grep '  LabGate-v0\.1\.0-preview\.2-linux-x64\.tar\.gz$' SHA256SUMS.txt | sha256sum -c - &&
@@ -119,7 +116,7 @@ network=192.168.33.20/32
 ./bin/labgate plan "$server" "$network"
 ```
 
-Review the addresses, forced command and forwarding restrictions. Stage in the same Bash session. The gate stays locked and the existing SSH configuration stays unchanged.
+Review the addresses, forced command and forwarding restrictions. Stage in the same Bash session.
 
 ```bash
 sudo bash deploy/linux/stage.sh "$server" "$network"
@@ -127,7 +124,7 @@ sudo bash deploy/linux/stage.sh "$server" "$network"
 
 #### 3. Merge the rules and verify access
 
-Follow the [Linux deployment guide](docs/LINUX.en.md) to back up the active configuration and merge `/etc/labgate/sshd.fragment` at the end. Check allowed and blocked connections, administrator access and the service. Set the enrollment password, activate `labjoin` in isolation and test registration and personal sign-in.
+Follow the [Linux guide](docs/LINUX.en.md) to back up `sshd_config` and append `/etc/labgate/sshd.fragment`. Verify the SSH rules, service and administrator access. Set the enrollment password, enable `labjoin` and test registration and sign-in.
 
 </details>
 
@@ -136,7 +133,7 @@ Follow the [Linux deployment guide](docs/LINUX.en.md) to back up the active conf
 
 #### 1. Download and check the package
 
-Download [LabGate-v0.1.0-preview.2-windows-x64.zip](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip) and [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt). Choose the `windows-x64` ZIP. GitHub's automatic `Source code` archives contain no executables. **Deployment requires neither Git nor Go.**
+Download [LabGate-v0.1.0-preview.2-windows-x64.zip](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/LabGate-v0.1.0-preview.2-windows-x64.zip) and [SHA256SUMS.txt](https://github.com/Xplore-LAB/LabGate/releases/download/v0.1.0-preview.2/SHA256SUMS.txt).
 
 Use a standalone Windows x64 workstation with a C: system drive, no domain membership and a running Windows OpenSSH Server. [Verify the ZIP checksum](docs/WINDOWS.en.md) and extract the entire archive into a fresh directory. Open **64-bit Windows PowerShell 5.1** as administrator in the directory containing `bin` and `deploy`.
 
@@ -145,11 +142,11 @@ Use a standalone Windows x64 workstation with a C: system drive, no domain membe
 .\deploy\Test-Preview.ps1
 ```
 
-Look for `LabGate 0.1.0-preview.2` and `Preview policy checks passed.`. If scripts are blocked or checks fail, consult the [deployment guide](docs/WINDOWS.en.md) before proceeding.
+Look for `LabGate 0.1.0-preview.2` and `Preview policy checks passed.`.
 
 #### 2. Set the addresses and stage the service
 
-Replace `$server` with the workstation's private IPv4 address and `$network` with the trusted client subnet. Start with a single test client using its address followed by `/32`. This preview leaves the host unchanged.
+Replace `$server` with the workstation's private IPv4 address and `$network` with the trusted client subnet. Start with a single test client using its address followed by `/32`.
 
 ```powershell
 $server = '192.168.33.8'
@@ -163,31 +160,9 @@ Verify the addresses, `Match User labjoin` and `ForceCommand`. Then run the next
 .\deploy\Initialize-LabGate.ps1 -Server $server -Network $network -Stage
 ```
 
-Staging creates a disabled entry account, dedicated groups and a stopped service with manual startup. It writes `C:\ProgramData\LabGate\labgate.conf` and leaves the active SSH configuration unchanged.
-
 #### 3. Merge the rules and verify access
 
-Back up the active `sshd_config`. Follow the [activation and rollback procedure](docs/WINDOWS.en.md) to merge the fragment, check syntax, effective permissions and administrator access, start the service, restart SSH and enable `labjoin` in isolation. **Do not replace the entire configuration with the fragment.**
-
-Use the test client to [register and sign in](#registration). Confirm that the shared account opens only the form. Once verified, give members the address and host fingerprint and share the enrollment password separately.
-
-</details>
-
-## <a name="how-it-works"></a>🔒 Access and limits
-
-- **Shared entry.** Restrict `labjoin` to trusted networks. Choose a separate enrollment password of at least 20 characters. Linux administrators check its length manually. Rotate it when members leave.
-- **Personal accounts.** New users join `labmembers`. Host permissions govern file access. Review shared directories, SMB and other services accepting local credentials. GPU allocation, job scheduling and resource isolation require separate configuration.
-- **Registration limits.** Each session lasts up to four minutes. A service instance allows six successful registrations per rolling hour. Restarting resets the counter. Names are self-reported and the shared password does not enforce one account per person.
-
-<details>
-<summary><strong>How the gate and the privileged service work</strong></summary>
-
-The [terminal form](internal/labgate/form.go) sends only a name, username and password. Members cannot choose privileges or groups.
-
-| Platform | Gate and local transport | Provisioning |
-| --- | --- | --- |
-| Linux | The [login shell](internal/labgate/run_linux.go) checks connection addresses. Both ends check [Unix socket](internal/labgate/service_linux.go) peer credentials. | The [account provider](internal/labgate/accounts_linux.go) creates an expired account and checks its groups before setting the password and activating it. |
-| Windows | [SSH rules](deploy/gate.rules) force the form. A [named pipe](internal/labgate/service_windows.go) restricts callers. TLS 1.3 verifies the [service identity](internal/labgate/identity.go). | The [LocalSystem service](internal/labgate/accounts_windows.go) adds the disabled account to Users and labmembers before activation. |
+Back up `sshd_config` and merge `C:\ProgramData\LabGate\labgate.conf` using the [Windows guide](docs/WINDOWS.en.md). Check the rules and administrator access, start the service, restart SSH and enable `labjoin`. Then [register and sign in](#registration) from the test client.
 
 </details>
 
@@ -195,7 +170,7 @@ The [terminal form](internal/labgate/form.go) sends only a name, username and pa
 
 [Entry point](main.go) · [Source and tests](internal/labgate) · [Deployment scripts](deploy) · [Report an issue](https://github.com/Xplore-LAB/LabGate/issues)
 
-Include the version, minimal steps to reproduce and redacted output. Report security concerns privately using the [security guide in Chinese](SECURITY.md).
+Include the version and steps to reproduce the issue.
 
 <details>
 <summary><strong>Run, build and test from source (Go required for development only)</strong></summary>
@@ -210,7 +185,7 @@ go mod verify
 go run -tags preview .
 ```
 
-On Linux x64, run these commands after cloning. Unit tests use simulated account management commands.
+On Linux x64, run these commands after cloning.
 
 ```bash
 go test -tags preview ./...
@@ -220,7 +195,7 @@ go build -trimpath -buildvcs=false -o bin/labgate .
 go build -trimpath -buildvcs=false -tags preview -o bin/labgate-demo .
 ```
 
-Run these checks on Windows x64. Tests simulate account creation without creating Windows users. The full suite requires permission to create and connect to temporary local named pipes.
+Run these checks on Windows x64. The full suite requires permission to create and connect to temporary local named pipes.
 
 ```powershell
 go test -tags preview ./...
@@ -238,7 +213,7 @@ go build -trimpath -buildvcs=false -tags preview -o bin/LabGate-Demo.exe .
 
 </details>
 
-[MIT License](LICENSE) · [Third-party notices](docs/licenses/README.md) · [简体中文](README.md)
+[MIT License](LICENSE) · [Security](SECURITY.md) · [Third-party notices](docs/licenses/README.md) · [简体中文](README.md)
 
 [badge-stars]: https://img.shields.io/github/stars/Xplore-LAB/LabGate?style=flat-square&color=DAA520
 [badge-watchers]: https://img.shields.io/github/watchers/Xplore-LAB/LabGate?style=flat-square
