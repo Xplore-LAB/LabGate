@@ -2,7 +2,7 @@
 
 <img src="docs/images/wordmark.svg" alt="LabGate" width="75%">
 
-<p>共用一台 GPU 工作站，每个人都有自己的账号。<br>
+<p>实验室共享算力，每个人用自己的账号。<br>
 <em>Self-service SSH accounts for shared GPU workstations</em></p>
 
 [![GitHub Stars][badge-stars]](https://github.com/Xplore-LAB/LabGate/stargazers) [![GitHub Watchers][badge-watchers]](https://github.com/Xplore-LAB/LabGate/watchers) [![GitHub Forks][badge-forks]](https://github.com/Xplore-LAB/LabGate/forks) [![Go 1.26+][badge-go]](go.mod) [![MIT License][badge-license]](LICENSE)
@@ -15,9 +15,11 @@
 
 ## ⚡ 项目概述
 
-**LabGate** 让实验室成员通过 SSH 自助注册 Linux 或 Windows 本地账号。管理员在共享算力工作站上部署一次，新成员就能在终端里选用户名、设密码，随后用自己的账号登录。
+新同学入组，常常要等管理员创建账号、分发初始密码。多人共用一个账号，又容易覆盖彼此的配置。GPU 跑满时，进程列表里全是同一个用户名，想协调使用时间也不知道该联系谁。
 
-注册和登录共用现有的 OpenSSH 端口。公共账号 `labjoin` 只打开注册表单，注册完成后自动断开。
+**LabGate** 是面向实验室和课题组的 SSH 自助注册工具。管理员在 Linux 或 Windows 工作站上部署一次，成员就能用一条 SSH 命令打开注册表单，自行设置用户名和密码，以后用个人账号登录。
+
+注册和登录共用现有的 OpenSSH 端口。公共入口 `labjoin` 只用于注册，完成后会显示个人登录命令并自动断开。
 
 <p align="center">
   <a name="本地演示"></a>
@@ -40,6 +42,15 @@
 [查看演示源码](internal/labgate/demo.go)
 
 </details>
+
+## 🎯 使用场景
+
+| 场景 | 使用方式 |
+| --- | --- |
+| 高校实验室迎新 | 管理员提供注册地址和组内口令，新成员各自开户，省去逐个建号和分发密码的工作。 |
+| 课题组共用 GPU 服务器 | 成员用个人账号启动训练。查看进程所属的用户名，就能知道该找谁协调 GPU 使用时间。 |
+| 教学实验室开课 | 学生在第一次上机时自行注册，把代码和作业保存在各自的个人目录里。 |
+| 小型 AI 团队共用工作站 | 开发者分别管理自己的实验代码、终端配置和虚拟环境，减少相互干扰。 |
 
 ## <a name="成员注册"></a>🔑 成员注册
 

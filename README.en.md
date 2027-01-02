@@ -15,9 +15,11 @@
 
 ## ⚡ Overview
 
-**LabGate** lets lab members create their own local accounts on a shared Linux or Windows workstation over SSH. An administrator sets it up once. New members choose a username and a password in their terminal, then sign in under their own name.
+New lab members often have to wait for an administrator to create accounts and send temporary passwords. Sharing a login makes it easy to overwrite a colleague’s settings. When every GPU job runs under the same username, it’s hard to tell whom to contact about a busy GPU.
 
-Registration and sign-in share the existing OpenSSH port. The `labjoin` account opens only the registration form and disconnects when registration is complete.
+**LabGate** lets researchers create their own local accounts over SSH. An administrator sets it up once on a shared Linux or Windows workstation. Members open the registration form with one SSH command, choose a username and password, then sign in with their own account.
+
+Registration and sign-in share the existing OpenSSH port. The `labjoin` account opens only the form, displays the personal sign-in command and disconnects.
 
 <p align="center">
   <a name="local-demo"></a>
@@ -40,6 +42,15 @@ Download the package for your platform above, check the SHA-256 digest on the [r
 [View demo source](internal/labgate/demo.go)
 
 </details>
+
+## 🎯 Use cases
+
+| Scenario | How LabGate helps |
+| --- | --- |
+| Onboarding new lab members | An administrator shares the registration address and enrollment password once. Each member creates an account and sets a personal password. |
+| Sharing a research GPU server | Members start training jobs under their own accounts. Colleagues can check the process owner to see whom to contact about GPU time. |
+| Teaching a lab course | Students register during their first session and keep code and assignments in their own home directories. |
+| Sharing a workstation on a small AI team | Developers manage their own experiments, shell settings and virtual environments without overwriting one another’s configuration. |
 
 ## <a name="registration"></a>🔑 Registration
 
